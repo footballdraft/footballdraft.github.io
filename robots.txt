@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://footballdraft.github.io/sitemap.xml
