@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>38-0 Premier League Draft – Free Unbeaten Season Simulator</title>
+<meta name="description" content="Draft a Premier League XI from famous title-winning squads and simulate a 38-match season. Can your team go 38-0? Free to play in your browser.">
+<link rel="canonical" href="https://footballdraft.github.io/38-0-premier-league.html">
+<meta name="theme-color" content="#FAF9F6">
+<meta property="og:type" content="website"><meta property="og:site_name" content="FootballDraft">
+<meta property="og:title" content="38-0 Premier League Draft – Free Football Draft Game">
+<meta property="og:description" content="Spin a club, draft your XI and try to go unbeaten for 38 matches.">
+<meta property="og:url" content="https://footballdraft.github.io/38-0-premier-league.html">
+<meta property="og:image" content="https://footballdraft.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="38-0 Premier League Draft"><meta name="twitter:description" content="Draft your XI and chase a perfect 38-match season.">
+<meta name="twitter:image" content="https://footballdraft.github.io/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
+<link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./game.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","@id":"https://footballdraft.github.io/38-0-premier-league.html","url":"https://footballdraft.github.io/38-0-premier-league.html","name":"38-0 Premier League Draft","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","isPartOf":{"@id":"https://footballdraft.github.io/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Draft a Premier League XI from famous squads and simulate a 38-match season."},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FootballDraft","item":"https://footballdraft.github.io/"},{"@type":"ListItem","position":2,"name":"38-0 Premier League Draft","item":"https://footballdraft.github.io/38-0-premier-league.html"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What does 38-0 mean in the Premier League draft?","acceptedAnswer":{"@type":"Answer","text":"It means going through all 38 matches without a single loss. Draws are allowed, but any defeat ends the perfect run."}},
+{"@type":"Question","name":"How is my team rating calculated?","acceptedAnswer":{"@type":"Answer","text":"Your rating is the average of the 11 players you draft. The higher it is compared with the opposition, the less likely you are to lose."}},
+{"@type":"Question","name":"Can I choose any player I want?","acceptedAnswer":{"@type":"Answer","text":"No. Each spin gives you one club squad and you pick one player from it who fits an open position."}},
+{"@type":"Question","name":"Is the Premier League draft free?","acceptedAnswer":{"@type":"Answer","text":"Yes, it is free, runs in your browser and needs no sign-up."}}]}]}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8l3 2-1 4h-4l-1-4zM12 3v5M21 10l-6 0M18 19l-4-5M6 19l4-5M3 10l6 0"/></symbol>
+<symbol id="i-spin" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 20h8"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+
+<!-- 1. Intro + game -->
+<section class="wrap gp-head">
+  <p class="crumbs"><a href="./">FootballDraft</a> / 38-0 Premier League Draft</p>
+  <h1>38-0 Premier League Draft</h1>
+  <p>Spin a title-winning Premier League squad, pick one player at a time and build an XI strong enough to go unbeaten for 38 matches. Free to play, right in your browser.</p>
+</section>
+<section class="wrap" id="play" style="padding-top:0">
+  <div class="gamebox card">
+    <svg id="pitch" viewBox="0 0 300 360" role="img" aria-label="Your drafted 4-3-3 lineup"></svg>
+    <div class="ctl">
+      <div class="bar"><div><b id="rate">0</b><span>Team rating</span></div><div><b id="cnt">0/11</b><span>Players picked</span></div></div>
+      <div class="clubrow"><div id="crest" class="crestbox"></div><div><b id="club">Spin to reveal a club</b><span id="status">Pick one player each spin.</span></div></div>
+      <div id="roster" class="roster" aria-live="polite"></div>
+      <button id="spin" class="btn btn-gold" type="button">Spin a Club</button>
+      <div id="result" hidden></div>
+    </div>
+  </div>
+</section>
+<div class="wrap"><div class="ad" aria-label="Advertisement"><!-- AdSense unit 1 --></div></div>
+
+<!-- 2. How to play -->
+<section class="wrap" id="how">
+  <h2>How to play the 38-0 Premier League draft</h2>
+  <div class="cols c4">
+    <div class="tip rv"><svg class="ic"><use href="#i-spin"/></svg><h3>Spin a club</h3><p>Each spin shows a famous Premier League squad.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-check"/></svg><h3>Pick a player</h3><p>Choose one who fits an open goalkeeper, defender, midfield or attack slot.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-ball"/></svg><h3>Fill your XI</h3><p>Repeat until all 11 spots are filled in a 4-3-3.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-trophy"/></svg><h3>Simulate</h3><p>Play 38 matches and see if you stay unbeaten.</p></div>
+  </div>
+</section>
+
+<!-- 3. Image + text -->
+<section class="feature wrap" id="why" aria-labelledby="why-h">
+  <figure class="fig rv">
+    <svg class="draw" viewBox="0 0 300 200" role="img" aria-labelledby="wt"><title id="wt">Line chart showing the chance of staying unbeaten falling with every match</title>
+    <rect x="1" y="1" width="298" height="198" rx="14" fill="#fff"/><path d="M30 20V170H280" fill="none" stroke="#d8d4c8" stroke-width="2"/>
+    <path class="ln" d="M30 30C80 40 120 80 160 120S240 160 280 166" fill="none" stroke="#4F46E5" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="30" cy="30" r="6" fill="#10B981"/><circle cx="280" cy="166" r="6" fill="#F59E0B"/>
+    <text x="40" y="22" font-size="12" font-weight="700" fill="#047857">Match 1</text><text x="212" y="152" font-size="12" font-weight="700" fill="#b45309">Match 38</text>
+    <text x="150" y="192" text-anchor="middle" font-size="12" fill="#615f73">Chance of staying unbeaten</text></svg>
+  </figure>
+  <div class="ftxt rv"><h2 id="why-h">Why 38-0 is football's toughest challenge</h2>
+    <p>The only unbeaten Premier League season belongs to Arsenal in 2003-04, who finished on 26 wins and 12 draws. Even a brilliant team has a small chance of losing each match, and that chance adds up over 38 games.</p>
+    <p>In this simulator a higher team rating cuts the loss chance in every fixture. Draft the best player at every position and you give yourself a real shot at 38-0.</p>
+    <a class="btn btn-primary" href="#play">Start drafting</a></div>
+</section>
+
+<!-- 4. Tips -->
+<section class="wrap" id="tips">
+  <h2>Draft tips for an unbeaten season</h2>
+  <div class="cols c3">
+    <div class="tip rv"><svg class="ic"><use href="#i-shield"/></svg><h3>Lock down the back line</h3><p>A goalkeeper and four defenders rated 85+ keep losses rare.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-chart"/></svg><h3>Chase the average</h3><p>Every pick counts equally, so avoid leaving one weak spot.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-spin"/></svg><h3>Be selective</h3><p>If the best option is only a 80, it is fine to take the highest-rated fit and move on.</p></div>
+  </div>
+</section>
+
+<!-- 5. Rating guide -->
+<section class="wrap" id="ratings">
+  <h2>Team rating guide</h2>
+  <div class="tbl rv"><table><thead><tr><th>Team rating</th><th>What to expect in this simulator</th></tr></thead><tbody>
+    <tr><td>92 and above</td><td>A realistic chance of going unbeaten</td></tr>
+    <tr><td>89 to 91</td><td>Title contender with a few slips</td></tr>
+    <tr><td>85 to 88</td><td>Top four, with plenty of defeats</td></tr>
+    <tr><td>Below 85</td><td>Mid-table at best</td></tr></tbody></table></div>
+  <div class="ad" style="margin-top:2rem" aria-label="Advertisement"><!-- AdSense unit 2 --></div>
+</section>
+
+<!-- 6. More drafts -->
+<section class="wrap" id="more">
+  <h2>More football draft games</h2>
+  <div class="cols c3">
+    <a class="tip rv" href="./38-0-la-liga.html"><svg class="ic"><use href="#i-ball"/></svg><h3>38-0 La Liga Draft</h3><p>Draft Spanish stars and chase a flawless season.</p></a>
+    <a class="tip rv" href="./38-0-serie-a.html"><svg class="ic"><use href="#i-shield"/></svg><h3>38-0 Serie A Draft</h3><p>Build a side that never leaks.</p></a>
+    <a class="tip rv" href="./daily-draft.html"><svg class="ic"><use href="#i-trophy"/></svg><h3>Daily Football Draft</h3><p>One new challenge every day.</p></a>
+  </div>
+</section>
+
+<!-- 7. FAQ (matches schema) -->
+<section class="wrap faq" id="faq">
+  <h2>Premier League draft FAQ</h2>
+  <details><summary>What does 38-0 mean in the Premier League draft?</summary><p>It means going through all 38 matches without a single loss. Draws are allowed, but any defeat ends the perfect run.</p></details>
+  <details><summary>How is my team rating calculated?</summary><p>Your rating is the average of the 11 players you draft. The higher it is compared with the opposition, the less likely you are to lose.</p></details>
+  <details><summary>Can I choose any player I want?</summary><p>No. Each spin gives you one club squad and you pick one player from it who fits an open position.</p></details>
+  <details><summary>Is the Premier League draft free?</summary><p>Yes, it is free, runs in your browser and needs no sign-up.</p></details>
+</section>
+</main>
+<div id="site-footer"></div>
+<script>
+window.DRAFT={title:'38-0 Premier League Draft',slug:'38-0-premier-league.html',label:'38-0',matches:38,opp:[70,88],clubs:[
+{n:'Arsenal 2003-04',c:'#EF0107',p:'Lehmann,GK,82;Cole,DF,86;Campbell,DF,85;Touré,DF,83;Vieira,MF,90;Pires,MF,88;Henry,FW,96;Bergkamp,FW,87'},
+{n:'Man United 1998-99',c:'#DA291C',p:'Schmeichel,GK,89;Stam,DF,88;Neville,DF,83;Irwin,DF,82;Beckham,MF,89;Keane,MF,91;Yorke,FW,89;Cole,FW,86'},
+{n:'Chelsea 2004-05',c:'#034694',p:'Čech,GK,90;Terry,DF,90;Carvalho,DF,86;Gallas,DF,84;Lampard,MF,92;Makélélé,MF,88;Drogba,FW,89;Duff,FW,84'},
+{n:'Man City 2017-18',c:'#6CABDD',p:'Ederson,GK,86;Walker,DF,85;Otamendi,DF,84;Kompany,DF,86;De Bruyne,MF,92;Silva,MF,89;Agüero,FW,91;Sterling,FW,87'},
+{n:'Liverpool 2019-20',c:'#C8102E',p:'Alisson,GK,90;Van Dijk,DF,92;Alexander-Arnold,DF,88;Robertson,DF,87;Henderson,MF,84;Fabinho,MF,87;Salah,FW,91;Mané,FW,90'},
+{n:'Leicester 2015-16',c:'#003090',p:'Schmeichel,GK,82;Morgan,DF,80;Huth,DF,80;Fuchs,DF,78;Kanté,MF,87;Mahrez,MF,88;Drinkwater,MF,79;Vardy,FW,86'},
+{n:'Man United 2007-08',c:'#DA291C',p:'Van der Sar,GK,87;Ferdinand,DF,90;Vidić,DF,89;Evra,DF,86;Scholes,MF,88;Carrick,MF,85;Ronaldo,FW,95;Rooney,FW,90'},
+{n:'Tottenham 2016-17',c:'#132257',p:'Lloris,GK,87;Alderweireld,DF,86;Vertonghen,DF,85;Rose,DF,82;Dier,MF,82;Dembélé,MF,85;Alli,MF,85;Kane,FW,90'},
+{n:'Newcastle 1995-96',c:'#241F20',p:'Srnicek,GK,76;Albert,DF,82;Howey,DF,78;Beresford,DF,77;Lee,MF,80;Ginola,FW,89;Beardsley,FW,85;Ferdinand,FW,87'},
+{n:'Blackburn 1994-95',c:'#009EE0',p:'Flowers,GK,83;Berg,DF,82;Hendry,DF,81;Le Saux,DF,83;Sherwood,MF,82;Wilcox,MF,80;Shearer,FW,93;Sutton,FW,87'}]};
+</script>
+<script src="./header.js" defer></script><script src="./footer.js" defer></script><script src="./draft.js" defer></script>
+</body>
+</html>
