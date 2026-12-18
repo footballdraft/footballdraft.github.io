@@ -1,0 +1,27 @@
+# FootballDraft
+
+> Free browser-based football draft simulators. Spin a club and era, draft an XI, and simulate seasons or tournaments with no download, sign-up, or server-side account.
+
+Player stats (games played, best unbeaten run, and daily streak) are stored locally in the browser via `localStorage`.
+
+## Draft Simulators
+
+- [38-0 Premier League Draft](https://footballdraft.github.io/38-0-premier-league): Build an XI to chase an unbeaten 38-match Premier League season (Medium, 10 min).
+- [8-0 World Cup Draft](https://footballdraft.github.io/8-0-team): Draft a national squad and win all eight tournament games (Hard, 8 min).
+- [15-0 Champions League Draft](https://footballdraft.github.io/15-0-champions-league): Go unbeaten from the group stage to the final (Hard, 8 min).
+- [38-0 La Liga Draft](https://footballdraft.github.io/38-0-la-liga): Draft Spanish stars and aim for a flawless 38-match campaign (Medium, 10 min).
+- [38-0 Serie A Draft](https://footballdraft.github.io/38-0-serie-a): Assemble a Serie A XI built for defensive stability across 38 matches (Medium, 10 min).
+- [34-0 Bundesliga Draft](https://footballdraft.github.io/34-0-bundesliga): Go unbeaten over 34 Bundesliga matchdays (Medium, 9 min).
+- [10-0 The Gauntlet Draft](https://footballdraft.github.io/10-0-gauntlet): Face ten consecutive opponents of escalating difficulty (Expert, 6 min).
+- [All-Time Legends XI Draft](https://footballdraft.github.io/all-time-legends): Draft from historical greats across football eras (Easy, 7 min).
+- [El Clásico / Rivalry Draft](https://footballdraft.github.io/rivalry-draft): Pick a side, draft an XI, and defeat a rival squad (Medium, 6 min).
+- [€300M Budget Draft](https://footballdraft.github.io/budget-draft): Build the strongest XI within a fixed €300M transfer budget (Medium, 8 min).
+- [FUT-Style Card Draft](https://footballdraft.github.io/fut-card-draft): Draft rated player cards to maximize overall team rating (Easy, 6 min).
+- [Daily Football Draft](https://footballdraft.github.io/daily-draft): Shared daily challenge with identical clubs and rules to maintain a streak (Daily, 5 min).
+
+## Site Guides & Sections
+
+- [Homepage](https://footballdraft.github.io/): Overview, random club reel preview, local stats bar, and full game catalog.
+- [How It Works & Lineup Drafting](https://footballdraft.github.io/#spin-draft): Spin a club and era, pick one player per position, and simulate the season.
+- [Perfect Season Modes](https://footballdraft.github.io/#perfect-season): Details on 38- and 34-match leagues plus Champions League and World Cup runs.
+- [FAQ](https://footballdraft.github.io/#faq): Answers on gameplay mechanics, free browser access, daily challenges, and `localStorage` persistence.
