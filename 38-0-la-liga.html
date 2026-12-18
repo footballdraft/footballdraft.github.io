@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>38-0 La Liga Draft – Free Spanish League Simulator</title>
+<meta name="description" content="Draft a La Liga XI from famous Spanish title-winning squads and simulate a 38-match season. Can your team go 38-0? Free to play in your browser.">
+<link rel="canonical" href="https://footballdraft.github.io/38-0-la-liga">
+<meta name="theme-color" content="#FAF9F6">
+<meta property="og:type" content="website"><meta property="og:site_name" content="FootballDraft">
+<meta property="og:title" content="38-0 La Liga Draft – Free Football Draft Game">
+<meta property="og:description" content="Spin a club, draft your XI and try to go unbeaten for 38 matches.">
+<meta property="og:url" content="https://footballdraft.github.io/38-0-la-liga">
+<meta property="og:image" content="https://footballdraft.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="38-0 La Liga Draft"><meta name="twitter:description" content="Draft your XI and chase a perfect 38-match season.">
+<meta name="twitter:image" content="https://footballdraft.github.io/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
+<link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/game.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","@id":"https://footballdraft.github.io/38-0-la-liga","url":"https://footballdraft.github.io/38-0-la-liga","name":"38-0 La Liga Draft","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","isPartOf":{"@id":"https://footballdraft.github.io/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Draft a La Liga XI from famous squads and simulate a 38-match season."},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FootballDraft","item":"https://footballdraft.github.io/"},{"@type":"ListItem","position":2,"name":"38-0 La Liga Draft","item":"https://footballdraft.github.io/38-0-la-liga"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What does 38-0 mean in the La Liga draft?","acceptedAnswer":{"@type":"Answer","text":"It means going through all 38 matches without a single loss. Draws are allowed, but any defeat ends the perfect run."}},
+{"@type":"Question","name":"How is my team rating calculated?","acceptedAnswer":{"@type":"Answer","text":"Your rating is the average of the 11 players you draft. The higher it is compared with the opposition, the less likely you are to lose."}},
+{"@type":"Question","name":"Can I choose any player I want?","acceptedAnswer":{"@type":"Answer","text":"No. Each spin gives you one club squad and you pick one player from it who fits an open position."}},
+{"@type":"Question","name":"Is the La Liga draft free?","acceptedAnswer":{"@type":"Answer","text":"Yes, it is free, runs in your browser and needs no sign-up."}}]}]}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8l3 2-1 4h-4l-1-4zM12 3v5M21 10l-6 0M18 19l-4-5M6 19l4-5M3 10l6 0"/></symbol>
+<symbol id="i-spin" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 20h8"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+
+<!-- 1. Intro + game -->
+<section class="wrap gp-head">
+  <p class="crumbs"><a href="./">FootballDraft</a> / 38-0 La Liga Draft</p>
+  <h1>38-0 La Liga Draft</h1>
+  <p>Spin a famous La Liga squad, pick one player at a time and build an XI strong enough to go unbeaten for 38 matches. Free to play, right in your browser.</p>
+</section>
+<section class="wrap" id="play" style="padding-top:0">
+  <div class="gamebox card">
+    <svg id="pitch" viewBox="0 0 300 360" role="img" aria-label="Your drafted 4-3-3 lineup"></svg>
+    <div class="ctl">
+      <div class="bar"><div><b id="rate">0</b><span>Team rating</span></div><div><b id="cnt">0/11</b><span>Players picked</span></div></div>
+      <div class="clubrow"><div id="crest" class="crestbox"></div><div><b id="club">Spin to reveal a club</b><span id="status">Pick one player each spin.</span></div></div>
+      <div id="roster" class="roster" aria-live="polite"></div>
+      <button id="spin" class="btn btn-gold" type="button">Spin a Club</button>
+      <div id="result" hidden></div>
+    </div>
+  </div>
+</section>
+<div class="wrap"><div class="ad" aria-label="Advertisement"><!-- AdSense unit 1 --></div></div>
+
+<!-- 2. How to play -->
+<section class="wrap" id="how">
+  <h2>How to play the 38-0 La Liga draft</h2>
+  <div class="cols c4">
+    <div class="tip rv"><svg class="ic"><use href="#i-spin"/></svg><h3>Spin a club</h3><p>Each spin shows a famous La Liga squad.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-check"/></svg><h3>Pick a player</h3><p>Choose one who fits an open goalkeeper, defender, midfield or attack slot.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-ball"/></svg><h3>Fill your XI</h3><p>Repeat until all 11 spots are filled in a 4-3-3.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-trophy"/></svg><h3>Simulate</h3><p>Play 38 matches and see if you stay unbeaten.</p></div>
+  </div>
+</section>
+
+<!-- 3. Image + text -->
+<section class="feature wrap" id="why" aria-labelledby="why-h">
+  <figure class="fig rv">
+    <svg class="draw" viewBox="0 0 300 200" role="img" aria-labelledby="wt"><title id="wt">Line chart showing the chance of staying unbeaten falling with every match</title>
+    <rect x="1" y="1" width="298" height="198" rx="14" fill="#fff"/><path d="M30 20V170H280" fill="none" stroke="#d8d4c8" stroke-width="2"/>
+    <path class="ln" d="M30 30C80 40 120 80 160 120S240 160 280 166" fill="none" stroke="#4F46E5" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="30" cy="30" r="6" fill="#10B981"/><circle cx="280" cy="166" r="6" fill="#F59E0B"/>
+    <text x="40" y="22" font-size="12" font-weight="700" fill="#047857">Match 1</text><text x="212" y="152" font-size="12" font-weight="700" fill="#b45309">Match 38</text>
+    <text x="150" y="192" text-anchor="middle" font-size="12" fill="#615f73">Chance of staying unbeaten</text></svg>
+  </figure>
+  <div class="ftxt rv"><h2 id="why-h">Why an unbeaten La Liga season is so rare</h2>
+    <p>Real Madrid and Barcelona have both topped 100 points in a La Liga season, yet even those title winners lost matches on the way. Over 38 games, a small chance of defeat in each fixture adds up quickly.</p>
+    <p>In this simulator a higher team rating cuts the loss chance in every match. Draft the strongest player at every position and you give yourself a real shot at 38-0.</p>
+    <a class="btn btn-primary" href="#play">Start drafting</a></div>
+</section>
+
+<!-- 4. Tips -->
+<section class="wrap" id="tips">
+  <h2>Draft tips for an unbeaten season</h2>
+  <div class="cols c3">
+    <div class="tip rv"><svg class="ic"><use href="#i-shield"/></svg><h3>Lock down the back line</h3><p>A goalkeeper and four defenders rated 85+ keep losses rare.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-chart"/></svg><h3>Chase the average</h3><p>Every pick counts equally, so avoid leaving one weak spot.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-spin"/></svg><h3>Be selective</h3><p>If the best option is only a 80, it is fine to take the highest-rated fit and move on.</p></div>
+  </div>
+</section>
+
+<!-- 5. Rating guide -->
+<section class="wrap" id="ratings">
+  <h2>Team rating guide</h2>
+  <div class="tbl rv"><table><thead><tr><th>Team rating</th><th>What to expect in this simulator</th></tr></thead><tbody>
+    <tr><td>92 and above</td><td>A realistic chance of going unbeaten</td></tr>
+    <tr><td>89 to 91</td><td>Title contender with a few slips</td></tr>
+    <tr><td>85 to 88</td><td>Top four, with plenty of defeats</td></tr>
+    <tr><td>Below 85</td><td>Mid-table at best</td></tr></tbody></table></div>
+  <div class="ad" style="margin-top:2rem" aria-label="Advertisement"><!-- AdSense unit 2 --></div>
+</section>
+
+<!-- 6. More drafts -->
+<section class="wrap" id="more">
+  <h2>More football draft games</h2>
+  <div class="cols c3">
+    <a class="tip rv" href="./38-0-serie-a"><svg class="ic"><use href="#i-shield"/></svg><h3>38-0 Serie A Draft</h3><p>Build a side that never leaks.</p></a>
+    <a class="tip rv" href="./34-0-bundesliga"><svg class="ic"><use href="#i-chart"/></svg><h3>34-0 Bundesliga Draft</h3><p>Go unbeaten over 34 matchdays.</p></a>
+    <a class="tip rv" href="./38-0-premier-league"><svg class="ic"><use href="#i-ball"/></svg><h3>38-0 Premier League Draft</h3><p>Chase an unbeaten English season.</p></a>
+  </div>
+</section>
+
+<!-- 7. FAQ (matches schema) -->
+<section class="wrap faq" id="faq">
+  <h2>La Liga draft FAQ</h2>
+  <details><summary>What does 38-0 mean in the La Liga draft?</summary><p>It means going through all 38 matches without a single loss. Draws are allowed, but any defeat ends the perfect run.</p></details>
+  <details><summary>How is my team rating calculated?</summary><p>Your rating is the average of the 11 players you draft. The higher it is compared with the opposition, the less likely you are to lose.</p></details>
+  <details><summary>Can I choose any player I want?</summary><p>No. Each spin gives you one club squad and you pick one player from it who fits an open position.</p></details>
+  <details><summary>Is the La Liga draft free?</summary><p>Yes, it is free, runs in your browser and needs no sign-up.</p></details>
+</section>
+</main>
+<div id="site-footer"></div>
+<script>
+window.DRAFT={title:'38-0 La Liga Draft',slug:'38-0-la-liga',label:'38-0',matches:38,opp:[70,88],clubs:[
+{n:'Barcelona 1991-92',c:'#8c0a3a',p:'Zubizarreta,GK,86;Ferrer,DF,85;Koeman,DF,90;Nadal,DF,83;Guardiola,MF,87;Bakero,MF,84;Laudrup,FW,91;Stoichkov,FW,91'},
+{n:'Real Madrid 1988-89',c:'#4b5fb8',p:'Buyo,GK,83;Chendo,DF,82;Sanchis,DF,85;Gordillo,DF,84;Míchel,MF,88;Martín Vázquez,MF,85;Butragueño,FW,89;Hugo Sánchez,FW,91'},
+{n:'Real Madrid 2000-01',c:'#3b4cc0',p:'Casillas,GK,86;Hierro,DF,87;Roberto Carlos,DF,91;Helguera,DF,82;Makélélé,MF,88;Figo,MF,93;Zidane,MF,96;Raúl,FW,92;Morientes,FW,84'},
+{n:'Valencia 2003-04',c:'#E8590C',p:'Cañizares,GK,87;Ayala,DF,87;Marchena,DF,83;Carboni,DF,82;Baraja,MF,86;Albelda,MF,84;Vicente,MF,85;Mista,FW,84;Aimar,FW,88'},
+{n:'Barcelona 2008-09',c:'#A50044',p:'Valdés,GK,83;Alves,DF,86;Puyol,DF,87;Piqué,DF,86;Xavi,MF,92;Iniesta,MF,91;Messi,FW,95;Eto\'o,FW,90;Henry,FW,88'},
+{n:'Barcelona 2010-11',c:'#174a8b',p:'Valdés,GK,84;Alves,DF,87;Piqué,DF,88;Puyol,DF,87;Busquets,MF,88;Xavi,MF,93;Iniesta,MF,92;Messi,FW,98;Villa,FW,88'},
+{n:'Real Madrid 2011-12',c:'#1e3a8a',p:'Casillas,GK,90;Ramos,DF,88;Pepe,DF,86;Marcelo,DF,87;Alonso,MF,90;Khedira,MF,86;Özil,MF,89;Ronaldo,FW,97;Benzema,FW,89'},
+{n:'Atlético 2013-14',c:'#CB3524',p:'Courtois,GK,90;Juanfran,DF,84;Godín,DF,89;Miranda,DF,85;Filipe Luís,DF,86;Gabi,MF,85;Koke,MF,86;Costa,FW,90;Villa,FW,85'},
+{n:'Barcelona 2014-15',c:'#a50044',p:'Ter Stegen,GK,88;Piqué,DF,88;Mascherano,DF,86;Alba,DF,86;Busquets,MF,88;Rakitić,MF,88;Iniesta,MF,91;Messi,FW,98;Suárez,FW,92;Neymar,FW,92'},
+{n:'Real Madrid 2016-17',c:'#5565c9',p:'Navas,GK,86;Carvajal,DF,85;Ramos,DF,90;Varane,DF,87;Casemiro,MF,86;Kroos,MF,89;Modrić,MF,91;Ronaldo,FW,96;Benzema,FW,89'}]};
+</script>
+<script src="js/header.js" defer></script><script src="js/footer.js" defer></script><script src="js/draft.js" defer></script>
+</body>
+</html>
