@@ -1,0 +1,128 @@
+/* FootballDraft – light theme. Tokens first. */
+:root{--bg:#FAF9F6;--surface:#fff;--ink:#1c1b29;--muted:#615f73;--line:#e6e3dc;
+--indigo:#4F46E5;--emerald:#10B981;--gold:#F59E0B;--r:18px;
+--head:"Plus Jakarta Sans",system-ui,sans-serif;--body:Inter,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--head);line-height:1.15;letter-spacing:-.02em}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:800}
+h2{font-size:clamp(1.5rem,3.5vw,2rem);font-weight:800;margin-bottom:1.2rem}
+h3{font-size:1.05rem;font-weight:700}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--indigo);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:2.5rem 1.25rem}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem 1rem;z-index:99}
+
+/* Header / footer (rendered by header.js / footer.js) */
+.site-header{position:sticky;top:0;z-index:20;background:rgba(250,249,246,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.site-header .in{max-width:1120px;margin:0 auto;padding:.8rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:60px}
+.logo{font:800 1.2rem var(--head);text-decoration:none}.logo span{color:var(--emerald)}
+.site-header nav{display:flex;gap:1.2rem;font-weight:500;font-size:.95rem}
+.site-header nav a{text-decoration:none;color:var(--muted)}.site-header nav a:hover{color:var(--indigo)}
+.site-footer{border-top:1px solid var(--line);background:#fff;margin-top:2rem}
+.site-footer .in{max-width:1120px;margin:0 auto;padding:2rem 1.25rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;color:var(--muted);font-size:.9rem;min-height:110px}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:1rem}
+
+/* Buttons */
+.btn{display:inline-block;border:0;border-radius:999px;padding:.85rem 1.5rem;font:600 1rem var(--body);text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--indigo);color:#fff;box-shadow:0 8px 20px -8px var(--indigo)}
+.btn-ghost{background:#fff;border:1.5px solid var(--line)}
+.btn-gold{background:var(--gold);color:#3a2600;width:100%}
+
+/* Hero */
+.hero{display:grid;gap:2rem;align-items:center}
+@media(min-width:860px){.hero{grid-template-columns:1.2fr 1fr;padding-top:4rem}}
+.sub{margin:1rem 0 1.6rem;color:var(--muted);font-size:1.1rem;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.card{background:rgba(255,255,255,.8);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:var(--r)}
+.preview{padding:1.4rem;box-shadow:0 20px 50px -30px var(--indigo)}
+.preview-label{font-weight:600;font-size:.9rem;color:var(--muted)}
+.reel{height:84px;margin:.8rem 0;border-radius:14px;background:linear-gradient(#f3f1ff,#fff);border:2px solid var(--indigo);display:grid;place-items:center;overflow:hidden}
+.reel span{font:800 1.5rem var(--head);color:var(--indigo)}
+.reel.spinning span{animation:tick .09s linear infinite;filter:blur(1px)}
+@keyframes tick{from{transform:translateY(-14px);opacity:.4}to{transform:translateY(0);opacity:1}}
+.preview-meta{font-size:.9rem;color:var(--muted);margin-bottom:1rem;min-height:1.4em}
+
+/* Ad slots: fixed min-height keeps CLS at 0 */
+.ad{min-height:120px;border:1.5px dashed #cfcabd;border-radius:12px;display:grid;place-items:center;color:#9a9588;font-size:.8rem}
+.ad::before{content:"Ad"}
+@media(min-width:760px){.ad{min-height:110px}}
+
+/* Stats strip */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+.stats div{padding:1rem;text-align:center}.stats div+div{border-left:1px solid var(--line)}
+.stats b{display:block;font:800 1.8rem var(--head);color:var(--emerald)}
+.stats span{font-size:.85rem;color:var(--muted)}
+
+/* Filters + grid */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.pill{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.5rem 1rem;font:500 .92rem var(--body);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.pill:hover{border-color:var(--indigo)}
+.pill.active{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.game{position:relative;padding:1.3rem;display:flex;flex-direction:column;gap:.5rem;transition:transform .25s,box-shadow .25s,border-color .25s,opacity .3s}
+.game:hover{transform:translateY(-5px);border-color:var(--indigo);box-shadow:0 14px 30px -14px rgba(79,70,229,.45),0 0 0 3px rgba(16,185,129,.12)}
+.game.is-hidden{display:none}
+.game.is-entering{animation:pop .35s ease both}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.ico{font-size:2rem;line-height:1}
+.game p{color:var(--muted);font-size:.93rem;flex:1}
+.tags{display:flex;gap:.4rem}.tags span{font-size:.75rem;background:#f1efe9;border-radius:6px;padding:.15rem .55rem}
+.play{margin-top:.4rem;font-weight:600;color:var(--indigo);text-decoration:none}
+.play i{display:inline-block;font-style:normal;transition:transform .2s}
+.game:hover .play i{transform:translateX(5px)}
+.badge{position:absolute;top:1rem;right:1rem;font:700 .7rem var(--head);padding:.2rem .6rem;border-radius:999px}
+.badge.hot{background:#fff1d6;color:#b45309}.badge.new{background:#d9f7ea;color:#047857}
+.pulse{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.1);box-shadow:0 0 0 6px rgba(245,158,11,.18)}}
+.game.daily{border-color:var(--gold)}
+
+/* How it works */
+.steps{list-style:none;padding:0;display:grid;gap:1rem}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps li{display:flex;gap:1rem;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.2rem}
+.steps b{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--emerald);color:#fff;display:grid;place-items:center;font-family:var(--head)}
+.steps p{color:var(--muted);font-size:.93rem}
+
+/* FAQ */
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;padding:1rem 1.2rem}
+.faq summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::after{content:"+";color:var(--indigo);font-size:1.3rem;line-height:1;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin-top:.7rem;color:var(--muted)}
+
+/* Scroll reveal (class added by app.js only when motion is allowed) */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease;transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .reveal{opacity:1;transform:none}
+}
+
+/* ---------- Feature sections (image + text) ---------- */
+.feature{display:grid;gap:1.6rem;align-items:center;padding-top:2rem;padding-bottom:2rem}
+@media(min-width:820px){.feature{grid-template-columns:1fr 1fr;gap:3rem}.feature.rev .fig{order:2}}
+.fig{margin:0;padding:1.2rem;border-radius:24px;background:linear-gradient(145deg,#fff,#f3f1ff);border:1px solid var(--line);box-shadow:0 24px 50px -36px var(--indigo);max-width:440px;width:100%;justify-self:center}
+.feature:nth-of-type(even) .fig{background:linear-gradient(145deg,#fff,#e9fbf3)}
+.fig svg{display:block;width:100%;height:auto;max-height:380px;font-family:var(--head)}
+.ftxt p{color:var(--muted);margin:.8rem 0 1rem;max-width:34em}
+.ftxt ul{list-style:none;padding:0;margin:0 0 1.4rem;display:grid;gap:.45rem}
+.ftxt li{padding-left:1.6rem;position:relative;font-weight:500}
+.ftxt li::before{content:"";position:absolute;left:0;top:.45em;width:.9rem;height:.9rem;border-radius:50%;background:var(--emerald)}
+/* SVG animations start when the figure scrolls into view (.in added by app.js) */
+.dot{fill:var(--indigo);stroke:#fff;stroke-width:3;transform-box:fill-box;transform-origin:center}
+.fig.in .dot{animation:popin .5s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:calc(var(--i)*70ms)}
+.tile{transform-box:fill-box;transform-origin:center}
+.fig.in .tile{animation:popin .45s ease backwards;animation-delay:calc(var(--i)*45ms)}
+.fig.in .float{animation:float 3.5s ease-in-out infinite}
+.fig.in .slide-l{animation:sl .8s ease backwards}.fig.in .slide-r{animation:sr .8s ease backwards}
+.fig.in .vs{animation:popin .5s ease .7s backwards;transform-box:fill-box;transform-origin:center}
+.fig.in .meter{animation:grow 1.4s ease .2s backwards;transform-box:fill-box;transform-origin:left}
+@keyframes popin{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes sl{from{transform:translateX(-60px);opacity:0}}
+@keyframes sr{from{transform:translateX(60px);opacity:0}}
+@keyframes grow{from{transform:scaleX(0)}}
