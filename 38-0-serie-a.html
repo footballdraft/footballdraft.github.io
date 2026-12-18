@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>38-0 Serie A Draft – Free Italian League Simulator</title>
+<meta name="description" content="Draft a Serie A XI from famous Italian title-winning squads and simulate a 38-match season. Can your team go 38-0? Free to play in your browser.">
+<link rel="canonical" href="https://footballdraft.github.io/38-0-serie-a">
+<meta name="theme-color" content="#FAF9F6">
+<meta property="og:type" content="website"><meta property="og:site_name" content="FootballDraft">
+<meta property="og:title" content="38-0 Serie A Draft – Free Football Draft Game">
+<meta property="og:description" content="Spin a club, draft your XI and try to go unbeaten for 38 matches.">
+<meta property="og:url" content="https://footballdraft.github.io/38-0-serie-a">
+<meta property="og:image" content="https://footballdraft.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="38-0 Serie A Draft"><meta name="twitter:description" content="Draft your XI and chase a perfect 38-match season.">
+<meta name="twitter:image" content="https://footballdraft.github.io/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
+<link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/game.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","@id":"https://footballdraft.github.io/38-0-serie-a","url":"https://footballdraft.github.io/38-0-serie-a","name":"38-0 Serie A Draft","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","isPartOf":{"@id":"https://footballdraft.github.io/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Draft a Serie A XI from famous squads and simulate a 38-match season."},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FootballDraft","item":"https://footballdraft.github.io/"},{"@type":"ListItem","position":2,"name":"38-0 Serie A Draft","item":"https://footballdraft.github.io/38-0-serie-a"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What does 38-0 mean in the Serie A draft?","acceptedAnswer":{"@type":"Answer","text":"It means going through all 38 matches without a single loss. Draws are allowed, but any defeat ends the perfect run."}},
+{"@type":"Question","name":"How is my team rating calculated?","acceptedAnswer":{"@type":"Answer","text":"Your rating is the average of the 11 players you draft. The higher it is compared with the opposition, the less likely you are to lose."}},
+{"@type":"Question","name":"Can I choose any player I want?","acceptedAnswer":{"@type":"Answer","text":"No. Each spin gives you one club squad and you pick one player from it who fits an open position."}},
+{"@type":"Question","name":"Is the Serie A draft free?","acceptedAnswer":{"@type":"Answer","text":"Yes, it is free, runs in your browser and needs no sign-up."}}]}]}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8l3 2-1 4h-4l-1-4zM12 3v5M21 10l-6 0M18 19l-4-5M6 19l4-5M3 10l6 0"/></symbol>
+<symbol id="i-spin" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 20h8"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+
+<!-- 1. Intro + game -->
+<section class="wrap gp-head">
+  <p class="crumbs"><a href="./">FootballDraft</a> / 38-0 Serie A Draft</p>
+  <h1>38-0 Serie A Draft</h1>
+  <p>Spin a famous Serie A squad, pick one player at a time and build an XI strong enough to go unbeaten for 38 matches. Free to play, right in your browser.</p>
+</section>
+<section class="wrap" id="play" style="padding-top:0">
+  <div class="gamebox card">
+    <svg id="pitch" viewBox="0 0 300 360" role="img" aria-label="Your drafted 4-3-3 lineup"></svg>
+    <div class="ctl">
+      <div class="bar"><div><b id="rate">0</b><span>Team rating</span></div><div><b id="cnt">0/11</b><span>Players picked</span></div></div>
+      <div class="clubrow"><div id="crest" class="crestbox"></div><div><b id="club">Spin to reveal a club</b><span id="status">Pick one player each spin.</span></div></div>
+      <div id="roster" class="roster" aria-live="polite"></div>
+      <button id="spin" class="btn btn-gold" type="button">Spin a Club</button>
+      <div id="result" hidden></div>
+    </div>
+  </div>
+</section>
+<div class="wrap"><div class="ad" aria-label="Advertisement"><!-- AdSense unit 1 --></div></div>
+
+<!-- 2. How to play -->
+<section class="wrap" id="how">
+  <h2>How to play the 38-0 Serie A draft</h2>
+  <div class="cols c4">
+    <div class="tip rv"><svg class="ic"><use href="#i-spin"/></svg><h3>Spin a club</h3><p>Each spin shows a famous Serie A squad.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-check"/></svg><h3>Pick a player</h3><p>Choose one who fits an open goalkeeper, defender, midfield or attack slot.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-ball"/></svg><h3>Fill your XI</h3><p>Repeat until all 11 spots are filled in a 4-3-3.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-trophy"/></svg><h3>Simulate</h3><p>Play 38 matches and see if you stay unbeaten.</p></div>
+  </div>
+</section>
+
+<!-- 3. Image + text -->
+<section class="feature wrap" id="why" aria-labelledby="why-h">
+  <figure class="fig rv">
+    <svg class="draw" viewBox="0 0 300 200" role="img" aria-labelledby="wt"><title id="wt">Line chart showing the chance of staying unbeaten falling with every match</title>
+    <rect x="1" y="1" width="298" height="198" rx="14" fill="#fff"/><path d="M30 20V170H280" fill="none" stroke="#d8d4c8" stroke-width="2"/>
+    <path class="ln" d="M30 30C80 40 120 80 160 120S240 160 280 166" fill="none" stroke="#4F46E5" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="30" cy="30" r="6" fill="#10B981"/><circle cx="280" cy="166" r="6" fill="#F59E0B"/>
+    <text x="40" y="22" font-size="12" font-weight="700" fill="#047857">Match 1</text><text x="212" y="152" font-size="12" font-weight="700" fill="#b45309">Match 38</text>
+    <text x="150" y="192" text-anchor="middle" font-size="12" fill="#615f73">Chance of staying unbeaten</text></svg>
+  </figure>
+  <div class="ftxt rv"><h2 id="why-h">Serie A has seen an unbeaten season before</h2>
+    <p>AC Milan went unbeaten in 1991-92 over 34 matches, and Juventus finished the 2011-12 season unbeaten across 38 games with 23 wins and 15 draws. So a perfect run is possible, but it takes an extraordinary side.</p>
+    <p>In this simulator a higher team rating cuts the loss chance in every match. Draft the strongest player at every position, with a rock-solid defence, and chase 38-0.</p>
+    <a class="btn btn-primary" href="#play">Start drafting</a></div>
+</section>
+
+<!-- 4. Tips -->
+<section class="wrap" id="tips">
+  <h2>Draft tips for an unbeaten season</h2>
+  <div class="cols c3">
+    <div class="tip rv"><svg class="ic"><use href="#i-shield"/></svg><h3>Lock down the back line</h3><p>A goalkeeper and four defenders rated 85+ keep losses rare.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-chart"/></svg><h3>Chase the average</h3><p>Every pick counts equally, so avoid leaving one weak spot.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-spin"/></svg><h3>Be selective</h3><p>If the best option is only a 80, it is fine to take the highest-rated fit and move on.</p></div>
+  </div>
+</section>
+
+<!-- 5. Rating guide -->
+<section class="wrap" id="ratings">
+  <h2>Team rating guide</h2>
+  <div class="tbl rv"><table><thead><tr><th>Team rating</th><th>What to expect in this simulator</th></tr></thead><tbody>
+    <tr><td>92 and above</td><td>A realistic chance of going unbeaten</td></tr>
+    <tr><td>89 to 91</td><td>Title contender with a few slips</td></tr>
+    <tr><td>85 to 88</td><td>Top four, with plenty of defeats</td></tr>
+    <tr><td>Below 85</td><td>Mid-table at best</td></tr></tbody></table></div>
+  <div class="ad" style="margin-top:2rem" aria-label="Advertisement"><!-- AdSense unit 2 --></div>
+</section>
+
+<!-- 6. More drafts -->
+<section class="wrap" id="more">
+  <h2>More football draft games</h2>
+  <div class="cols c3">
+    <a class="tip rv" href="./34-0-bundesliga"><svg class="ic"><use href="#i-chart"/></svg><h3>34-0 Bundesliga Draft</h3><p>Go unbeaten over 34 matchdays.</p></a>
+    <a class="tip rv" href="./38-0-la-liga"><svg class="ic"><use href="#i-ball"/></svg><h3>38-0 La Liga Draft</h3><p>Draft Spanish stars for a flawless season.</p></a>
+    <a class="tip rv" href="./all-time-legends"><svg class="ic"><use href="#i-trophy"/></svg><h3>All-Time Legends XI Draft</h3><p>Pick from the greatest players in history.</p></a>
+  </div>
+</section>
+
+<!-- 7. FAQ (matches schema) -->
+<section class="wrap faq" id="faq">
+  <h2>Serie A draft FAQ</h2>
+  <details><summary>What does 38-0 mean in the Serie A draft?</summary><p>It means going through all 38 matches without a single loss. Draws are allowed, but any defeat ends the perfect run.</p></details>
+  <details><summary>How is my team rating calculated?</summary><p>Your rating is the average of the 11 players you draft. The higher it is compared with the opposition, the less likely you are to lose.</p></details>
+  <details><summary>Can I choose any player I want?</summary><p>No. Each spin gives you one club squad and you pick one player from it who fits an open position.</p></details>
+  <details><summary>Is the Serie A draft free?</summary><p>Yes, it is free, runs in your browser and needs no sign-up.</p></details>
+</section>
+</main>
+<div id="site-footer"></div>
+<script>
+window.DRAFT={title:'38-0 Serie A Draft',slug:'38-0-serie-a',label:'38-0',matches:38,opp:[70,88],clubs:[
+{n:'AC Milan 1991-92',c:'#FB090B',p:'Rossi,GK,84;Tassotti,DF,86;Baresi,DF,93;Maldini,DF,91;Costacurta,DF,83;Rijkaard,MF,89;Donadoni,MF,86;Albertini,MF,85;Van Basten,FW,96;Gullit,FW,91;Papin,FW,85'},
+{n:'Juventus 2011-12',c:'#333333',p:'Buffon,GK,91;Lichtsteiner,DF,83;Barzagli,DF,86;Bonucci,DF,85;Chiellini,DF,86;Pirlo,MF,91;Vidal,MF,87;Marchisio,MF,85;Vučinić,FW,83;Del Piero,FW,82'},
+{n:'Inter 2006-07',c:'#0068A8',p:'Júlio César,GK,87;Maicon,DF,85;Córdoba,DF,85;Materazzi,DF,85;Zanetti,DF,85;Cambiasso,MF,87;Stanković,MF,86;Vieira,MF,86;Ibrahimović,FW,92;Crespo,FW,85'},
+{n:'Juventus 2013-14',c:'#222222',p:'Buffon,GK,91;Barzagli,DF,86;Bonucci,DF,87;Chiellini,DF,88;Pirlo,MF,90;Pogba,MF,88;Vidal,MF,89;Tevez,FW,91;Llorente,FW,84'},
+{n:'Napoli 1989-90',c:'#0A8FD6',p:'Giuliani,GK,82;Ferrara,DF,84;Francini,DF,82;Baroni,DF,80;De Napoli,MF,84;Alemão,MF,86;Maradona,FW,98;Careca,FW,90'},
+{n:'Roma 2000-01',c:'#8E1F2F',p:'Antonioli,GK,82;Zago,DF,83;Aldair,DF,85;Samuel,DF,87;Cafu,DF,88;Emerson,MF,87;Tommasi,MF,82;Totti,FW,93;Batistuta,FW,92;Montella,FW,88'},
+{n:'Lazio 1999-2000',c:'#3da5d9',p:'Marchegiani,GK,85;Nesta,DF,91;Mihajlović,DF,87;Pancaro,DF,82;Almeyda,MF,85;Verón,MF,89;Nedvěd,MF,88;Salas,FW,86;Mancini,FW,86'},
+{n:'AC Milan 2003-04',c:'#e11d2e',p:'Dida,GK,87;Cafu,DF,87;Nesta,DF,91;Stam,DF,86;Maldini,DF,91;Pirlo,MF,90;Gattuso,MF,85;Kaká,MF,90;Shevchenko,FW,94;Inzaghi,FW,85'},
+{n:'Inter 2009-10',c:'#1d4f9a',p:'Júlio César,GK,89;Maicon,DF,89;Lúcio,DF,88;Samuel,DF,87;Zanetti,DF,85;Cambiasso,MF,86;Sneijder,MF,92;Milito,FW,90;Eto\'o,FW,89'},
+{n:'Sampdoria 1990-91',c:'#1E5AA8',p:'Pagliuca,GK,88;Mannini,DF,83;Vierchowod,DF,87;Pellegrini,DF,81;Cerezo,MF,85;Lombardo,MF,84;Vialli,FW,91;Mancini,FW,88'}]};
+</script>
+<script src="js/header.js" defer></script><script src="js/footer.js" defer></script><script src="js/draft.js" defer></script>
+</body>
+</html>
