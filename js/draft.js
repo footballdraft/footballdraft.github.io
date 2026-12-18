@@ -72,7 +72,7 @@
       strip += '<i class="' + res + '" title="Match ' + m + ': ' + ({ W: 'Win', D: 'Draw', L: 'Loss' })[res] + '"></i>';
       if (C.ko && res === 'L') break;
     }
-    var verdict = L === 0 ? 'Perfect run! Your XI went ' + C.label + ' unbeaten.' : L <= 3 ? 'So close. A title-winning side, but not perfect.' : L <= 8 ? 'A solid season. Upgrade your defence and try again.' : 'A tough campaign. Spin again and chase higher ratings.';
+    var verdict = C.ko && L ? 'Knocked out in match ' + (W + D + L) + ' of ' + C.matches + '. Strengthen your defence and try again.' : L === 0 ? 'Perfect run! Your XI went ' + C.label + ' unbeaten.' : L <= 3 ? 'So close. A title-winning side, but not perfect.' : L <= 8 ? 'A solid season. Upgrade your defence and try again.' : 'A tough campaign. Spin again and chase higher ratings.';
     store('fd_played', load('fd_played') + 1); store('fd_best', Math.max(load('fd_best'), best));
     var el = $('#result'); el.hidden = false;
     el.innerHTML = '<h3>' + W + 'W ' + D + 'D ' + L + 'L' + (C.ko ? '' : ' · ' + (W * 3 + D) + ' pts') + '</h3><p>' + verdict + ' Longest unbeaten run: ' + best + '.</p><div class="strip">' + strip + '</div><div class="acts"><button class="btn btn-primary" id="again" type="button">Play Again</button><button class="btn btn-ghost" id="share" type="button">Copy Result</button></div>';
