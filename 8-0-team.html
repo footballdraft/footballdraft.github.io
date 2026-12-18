@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8-0 World Cup Draft – Free World Cup Team Simulator</title>
+<meta name="description" content="Draft a World Cup XI from legendary national teams and try to win all eight tournament matches. Free football draft game, no sign-up needed.">
+<link rel="canonical" href="https://footballdraft.github.io/8-0-team.html">
+<meta name="theme-color" content="#FAF9F6">
+<meta property="og:type" content="website"><meta property="og:site_name" content="FootballDraft">
+<meta property="og:title" content="8-0 World Cup Draft – Free Football Draft Game">
+<meta property="og:description" content="Spin a national team, draft your XI and try to go unbeaten through eight World Cup matches.">
+<meta property="og:url" content="https://footballdraft.github.io/8-0-team.html">
+<meta property="og:image" content="https://footballdraft.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="8-0 World Cup Draft"><meta name="twitter:description" content="Draft your XI and survive eight World Cup matches.">
+<meta name="twitter:image" content="https://footballdraft.github.io/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
+<link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./game.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","@id":"https://footballdraft.github.io/8-0-team.html","url":"https://footballdraft.github.io/8-0-team.html","name":"8-0 World Cup Draft","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","isPartOf":{"@id":"https://footballdraft.github.io/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Draft a World Cup XI from legendary national teams and simulate an eight-match tournament run."},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FootballDraft","item":"https://footballdraft.github.io/"},{"@type":"ListItem","position":2,"name":"8-0 World Cup Draft","item":"https://footballdraft.github.io/8-0-team.html"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What does 8-0 mean in the World Cup draft?","acceptedAnswer":{"@type":"Answer","text":"It means getting through all eight matches of a 48-team World Cup without a loss. In this simulator a draw still counts as unbeaten."}},
+{"@type":"Question","name":"What happens if my team loses a match?","acceptedAnswer":{"@type":"Answer","text":"Like a knockout tournament, one loss ends your run and the simulator shows the match in which you were knocked out."}},
+{"@type":"Question","name":"How do I get the best team rating?","acceptedAnswer":{"@type":"Answer","text":"Pick the highest-rated player available for each open position. Your rating is the average of your 11 players."}},
+{"@type":"Question","name":"Is the World Cup draft free to play?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free, runs in your browser and needs no download or account."}}]}]}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8l3 2-1 4h-4l-1-4zM12 3v5M21 10l-6 0M18 19l-4-5M6 19l4-5M3 10l6 0"/></symbol>
+<symbol id="i-spin" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 20h8"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+
+<!-- 1. Intro + game -->
+<section class="wrap gp-head">
+  <p class="crumbs"><a href="./">FootballDraft</a> / 8-0 World Cup Draft</p>
+  <h1>8-0 World Cup Draft</h1>
+  <p>Spin a legendary national team, pick one player at a time and build an XI that can win all eight World Cup matches. One loss and you are out, so every pick matters.</p>
+</section>
+<section class="wrap" id="play" style="padding-top:0">
+  <div class="gamebox card">
+    <svg id="pitch" viewBox="0 0 300 360" role="img" aria-label="Your drafted 4-3-3 lineup"></svg>
+    <div class="ctl">
+      <div class="bar"><div><b id="rate">0</b><span>Team rating</span></div><div><b id="cnt">0/11</b><span>Players picked</span></div></div>
+      <div class="clubrow"><div id="crest" class="crestbox"></div><div><b id="club">Spin to reveal a team</b><span id="status">Pick one player each spin.</span></div></div>
+      <div id="roster" class="roster" aria-live="polite"></div>
+      <button id="spin" class="btn btn-gold" type="button">Spin a Club</button>
+      <div id="result" hidden></div>
+    </div>
+  </div>
+</section>
+<div class="wrap"><div class="ad" aria-label="Advertisement"><!-- AdSense unit 1 --></div></div>
+
+<!-- 2. How to play -->
+<section class="wrap" id="how">
+  <h2>How to play the 8-0 World Cup draft</h2>
+  <div class="cols c4">
+    <div class="tip rv"><svg class="ic"><use href="#i-spin"/></svg><h3>Spin a team</h3><p>Each spin reveals a famous World Cup squad.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-check"/></svg><h3>Pick a player</h3><p>Choose one who fits an open goalkeeper, defender, midfield or attack slot.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-ball"/></svg><h3>Build your XI</h3><p>Fill all 11 spots in a 4-3-3 formation.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-trophy"/></svg><h3>Play the tournament</h3><p>Win eight matches in a row to go 8-0.</p></div>
+  </div>
+</section>
+
+<!-- 3. Image + text -->
+<section class="feature wrap" id="path" aria-labelledby="path-h">
+  <figure class="fig rv">
+    <svg viewBox="0 0 300 220" role="img" aria-labelledby="pt"><title id="pt">Eight-step World Cup path from group stage to the final</title>
+    <path d="M30 170H270" stroke="#d8d4c8" stroke-width="3" fill="none"/>
+    <g font-size="11" font-weight="700" text-anchor="middle">
+    <g class="tile" style="--i:0"><circle cx="30" cy="170" r="14" fill="#4F46E5"/><text x="30" y="174" fill="#fff">G1</text></g>
+    <g class="tile" style="--i:1"><circle cx="64" cy="150" r="14" fill="#4F46E5"/><text x="64" y="154" fill="#fff">G2</text></g>
+    <g class="tile" style="--i:2"><circle cx="98" cy="130" r="14" fill="#4F46E5"/><text x="98" y="134" fill="#fff">G3</text></g>
+    <g class="tile" style="--i:3"><circle cx="132" cy="110" r="14" fill="#10B981"/><text x="132" y="114" fill="#fff">R32</text></g>
+    <g class="tile" style="--i:4"><circle cx="166" cy="90" r="14" fill="#10B981"/><text x="166" y="94" fill="#fff">R16</text></g>
+    <g class="tile" style="--i:5"><circle cx="200" cy="70" r="14" fill="#10B981"/><text x="200" y="74" fill="#fff">QF</text></g>
+    <g class="tile" style="--i:6"><circle cx="234" cy="50" r="14" fill="#10B981"/><text x="234" y="54" fill="#fff">SF</text></g>
+    <g class="tile" style="--i:7"><circle cx="268" cy="30" r="17" fill="#F59E0B"/><text x="268" y="34" fill="#3a2600">F</text></g></g>
+    <text x="150" y="205" text-anchor="middle" font-size="12" fill="#615f73" font-family="Inter,sans-serif">Group games, knockouts, final</text></svg>
+  </figure>
+  <div class="ftxt rv"><h2 id="path-h">Eight matches, no room for error</h2>
+    <p>The expanded 48-team World Cup means a finalist plays eight matches: three group games and five knockout rounds. Brazil won all seven of their matches in 2002, so a flawless run has been done before.</p>
+    <p>Here a single defeat knocks you out. Draw the best goalkeeper, defenders and midfield you can, because the opposition gets tougher as the tournament goes on.</p>
+    <a class="btn btn-primary" href="#play">Start drafting</a></div>
+</section>
+
+<!-- 4. Tips -->
+<section class="wrap" id="tips">
+  <h2>Draft tips for a World Cup run</h2>
+  <div class="cols c3">
+    <div class="tip rv"><svg class="ic"><use href="#i-shield"/></svg><h3>Defence wins knockouts</h3><p>A top goalkeeper and back four cut the chance of a one-match exit.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-chart"/></svg><h3>Watch your average</h3><p>One weak starter drags the whole team rating down.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-trophy"/></svg><h3>Take the stars</h3><p>Legends rated 95+ in attack are worth the pick when they appear.</p></div>
+  </div>
+</section>
+
+<!-- 5. Rating guide -->
+<section class="wrap" id="ratings">
+  <h2>Team rating guide</h2>
+  <div class="tbl rv"><table><thead><tr><th>Team rating</th><th>What to expect in this simulator</th></tr></thead><tbody>
+    <tr><td>91 and above</td><td>A strong chance of winning all eight</td></tr>
+    <tr><td>87 to 90</td><td>A deep run with a real risk of an exit</td></tr>
+    <tr><td>83 to 86</td><td>Likely out before the semi-finals</td></tr>
+    <tr><td>Below 83</td><td>Early exit is very likely</td></tr></tbody></table></div>
+  <div class="ad" style="margin-top:2rem" aria-label="Advertisement"><!-- AdSense unit 2 --></div>
+</section>
+
+<!-- 6. More drafts -->
+<section class="wrap" id="more">
+  <h2>More football draft games</h2>
+  <div class="cols c3">
+    <a class="tip rv" href="./15-0-champions-league.html"><svg class="ic"><use href="#i-trophy"/></svg><h3>15-0 Champions League Draft</h3><p>Go perfect from the group stage to the final.</p></a>
+    <a class="tip rv" href="./10-0-gauntlet.html"><svg class="ic"><use href="#i-shield"/></svg><h3>10-0 The Gauntlet Draft</h3><p>Ten opponents, each tougher than the last.</p></a>
+    <a class="tip rv" href="./38-0-premier-league.html"><svg class="ic"><use href="#i-ball"/></svg><h3>38-0 Premier League Draft</h3><p>Chase an unbeaten league season.</p></a>
+  </div>
+</section>
+
+<!-- 7. FAQ (matches schema) -->
+<section class="wrap faq" id="faq">
+  <h2>World Cup draft FAQ</h2>
+  <details><summary>What does 8-0 mean in the World Cup draft?</summary><p>It means getting through all eight matches of a 48-team World Cup without a loss. In this simulator a draw still counts as unbeaten.</p></details>
+  <details><summary>What happens if my team loses a match?</summary><p>Like a knockout tournament, one loss ends your run and the simulator shows the match in which you were knocked out.</p></details>
+  <details><summary>How do I get the best team rating?</summary><p>Pick the highest-rated player available for each open position. Your rating is the average of your 11 players.</p></details>
+  <details><summary>Is the World Cup draft free to play?</summary><p>Yes. It is free, runs in your browser and needs no download or account.</p></details>
+</section>
+</main>
+<div id="site-footer"></div>
+<script>
+window.DRAFT={title:'8-0 World Cup Draft',slug:'8-0-team.html',label:'8-0',matches:8,ko:true,opp:[72,90],clubs:[
+{n:'Brazil 2002',c:'#009C3B',p:'Marcos,GK,84;Cafu,DF,88;Lúcio,DF,86;Roberto Carlos,DF,91;Gilberto Silva,MF,85;Ronaldinho,MF,90;Rivaldo,FW,92;Ronaldo,FW,96'},
+{n:'France 1998',c:'#0055A4',p:'Barthez,GK,84;Thuram,DF,88;Desailly,DF,90;Lizarazu,DF,85;Deschamps,MF,84;Zidane,MF,96;Henry,FW,86;Djorkaeff,FW,85'},
+{n:'Argentina 2022',c:'#3b82c4',p:'Martínez,GK,88;Molina,DF,82;Romero,DF,86;Otamendi,DF,84;De Paul,MF,85;Fernández,MF,84;Messi,FW,96;Álvarez,FW,84'},
+{n:'Spain 2010',c:'#C60B1E',p:'Casillas,GK,92;Piqué,DF,87;Puyol,DF,88;Ramos,DF,87;Xavi,MF,93;Iniesta,MF,93;Torres,FW,86;Villa,FW,90'},
+{n:'Germany 2014',c:'#333333',p:'Neuer,GK,93;Lahm,DF,89;Hummels,DF,87;Boateng,DF,86;Schweinsteiger,MF,89;Kroos,MF,90;Müller,FW,89;Klose,FW,85'},
+{n:'Italy 2006',c:'#0066CC',p:'Buffon,GK,93;Cannavaro,DF,94;Nesta,DF,90;Zambrotta,DF,89;Pirlo,MF,92;Gattuso,MF,86;Totti,FW,89;Del Piero,FW,88'},
+{n:'Brazil 1970',c:'#00843D',p:'Félix,GK,78;Carlos Alberto,DF,89;Brito,DF,84;Everaldo,DF,82;Gérson,MF,88;Rivelino,MF,90;Pelé,FW,98;Jairzinho,FW,92'},
+{n:'Netherlands 1974',c:'#E8590C',p:'Jongbloed,GK,78;Krol,DF,87;Rijsbergen,DF,83;Suurbier,DF,81;Neeskens,MF,89;Van Hanegem,MF,86;Cruyff,FW,97;Rep,FW,86'},
+{n:'France 2018',c:'#1d4ed8',p:'Lloris,GK,87;Pavard,DF,82;Varane,DF,88;Umtiti,DF,85;Kanté,MF,89;Pogba,MF,87;Mbappé,FW,92;Griezmann,FW,89'},
+{n:'Argentina 1986',c:'#4a90d9',p:'Pumpido,GK,80;Brown,DF,82;Ruggeri,DF,84;Cuciuffo,DF,80;Batista,MF,82;Burruchaga,MF,84;Maradona,FW,98;Valdano,FW,86'}]};
+</script>
+<script src="./header.js" defer></script><script src="./footer.js" defer></script><script src="./draft.js" defer></script>
+</body>
+</html>
