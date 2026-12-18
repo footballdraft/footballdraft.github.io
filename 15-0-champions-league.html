@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15-0 Champions League Draft – Free Champions League Simulator</title>
+<meta name="description" content="Draft a Champions League XI from European giants and try to go unbeaten through all 15 matches to the final. Free football draft game, no sign-up needed.">
+<link rel="canonical" href="https://footballdraft.github.io/15-0-champions-league.html">
+<meta name="theme-color" content="#FAF9F6">
+<meta property="og:type" content="website"><meta property="og:site_name" content="FootballDraft">
+<meta property="og:title" content="15-0 Champions League Draft – Free Football Draft Game">
+<meta property="og:description" content="Spin a European giant, draft your XI and try to go unbeaten through 15 Champions League matches.">
+<meta property="og:url" content="https://footballdraft.github.io/15-0-champions-league.html">
+<meta property="og:image" content="https://footballdraft.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="15-0 Champions League Draft"><meta name="twitter:description" content="Draft your XI and go perfect in the Champions League.">
+<meta name="twitter:image" content="https://footballdraft.github.io/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
+<link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./game.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","@id":"https://footballdraft.github.io/15-0-champions-league.html","url":"https://footballdraft.github.io/15-0-champions-league.html","name":"15-0 Champions League Draft","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","isPartOf":{"@id":"https://footballdraft.github.io/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Draft a Champions League XI from European giants and simulate a 15-match run to the final."},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FootballDraft","item":"https://footballdraft.github.io/"},{"@type":"ListItem","position":2,"name":"15-0 Champions League Draft","item":"https://footballdraft.github.io/15-0-champions-league.html"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What does 15-0 mean in the Champions League draft?","acceptedAnswer":{"@type":"Answer","text":"It means going through all 15 matches without a loss for a team that finishes in the top eight of the league phase: eight league games, then two-legged ties in the round of 16, quarter-finals and semi-finals, plus the final. In this simulator a draw still counts as unbeaten."}},
+{"@type":"Question","name":"Does one defeat end my run?","acceptedAnswer":{"@type":"Answer","text":"It ends the perfect run, but the simulator plays all 15 matches so you can see your full record and longest unbeaten streak."}},
+{"@type":"Question","name":"How do I get the best team rating?","acceptedAnswer":{"@type":"Answer","text":"Pick the highest-rated player available for each open position. Your rating is the average of your 11 players."}},
+{"@type":"Question","name":"Is the Champions League draft free to play?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free, runs in your browser and needs no download or account."}}]}]}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8l3 2-1 4h-4l-1-4zM12 3v5M21 10l-6 0M18 19l-4-5M6 19l4-5M3 10l6 0"/></symbol>
+<symbol id="i-spin" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 20h8"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+
+<!-- 1. Intro + game -->
+<section class="wrap gp-head">
+  <p class="crumbs"><a href="./">FootballDraft</a> / 15-0 Champions League Draft</p>
+  <h1>15-0 Champions League Draft</h1>
+  <p>Spin a European giant, pick one player at a time and build an XI that can go unbeaten through all 15 Champions League matches.</p>
+</section>
+<section class="wrap" id="play" style="padding-top:0">
+  <div class="gamebox card">
+    <svg id="pitch" viewBox="0 0 300 360" role="img" aria-label="Your drafted 4-3-3 lineup"></svg>
+    <div class="ctl">
+      <div class="bar"><div><b id="rate">0</b><span>Team rating</span></div><div><b id="cnt">0/11</b><span>Players picked</span></div></div>
+      <div class="clubrow"><div id="crest" class="crestbox"></div><div><b id="club">Spin to reveal a club</b><span id="status">Pick one player each spin.</span></div></div>
+      <div id="roster" class="roster" aria-live="polite"></div>
+      <button id="spin" class="btn btn-gold" type="button">Spin a Club</button>
+      <div id="result" hidden></div>
+    </div>
+  </div>
+</section>
+<div class="wrap"><div class="ad" aria-label="Advertisement"><!-- AdSense unit 1 --></div></div>
+
+<!-- 2. How to play -->
+<section class="wrap" id="how">
+  <h2>How to play the 15-0 Champions League draft</h2>
+  <div class="cols c4">
+    <div class="tip rv"><svg class="ic"><use href="#i-spin"/></svg><h3>Spin a club</h3><p>Each spin reveals a famous Champions League squad.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-check"/></svg><h3>Pick a player</h3><p>Choose one who fits an open goalkeeper, defender, midfield or attack slot.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-ball"/></svg><h3>Build your XI</h3><p>Fill all 11 spots in a 4-3-3 formation.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-trophy"/></svg><h3>Play the season</h3><p>Stay unbeaten for 15 matches to go 15-0.</p></div>
+  </div>
+</section>
+
+<!-- 3. Image + text -->
+<section class="feature wrap" id="path" aria-labelledby="path-h">
+  <figure class="fig rv">
+    <svg viewBox="0 0 300 200" role="img" aria-labelledby="pt"><title id="pt">Fifteen matches: eight league phase games then seven knockout games</title><g class="tile" style="--i:0"><circle cx="22.0" cy="100" r="8" fill="#4F46E5"/></g><g class="tile" style="--i:1"><circle cx="40.5" cy="100" r="8" fill="#4F46E5"/></g><g class="tile" style="--i:2"><circle cx="59.0" cy="100" r="8" fill="#4F46E5"/></g><g class="tile" style="--i:3"><circle cx="77.5" cy="100" r="8" fill="#4F46E5"/></g><g class="tile" style="--i:4"><circle cx="96.0" cy="100" r="8" fill="#4F46E5"/></g><g class="tile" style="--i:5"><circle cx="114.5" cy="100" r="8" fill="#4F46E5"/></g><g class="tile" style="--i:6"><circle cx="133.0" cy="100" r="8" fill="#4F46E5"/></g><g class="tile" style="--i:7"><circle cx="151.5" cy="100" r="8" fill="#4F46E5"/></g><g class="tile" style="--i:8"><circle cx="170.0" cy="100" r="8" fill="#10B981"/></g><g class="tile" style="--i:9"><circle cx="188.5" cy="100" r="8" fill="#10B981"/></g><g class="tile" style="--i:10"><circle cx="207.0" cy="100" r="8" fill="#10B981"/></g><g class="tile" style="--i:11"><circle cx="225.5" cy="100" r="8" fill="#10B981"/></g><g class="tile" style="--i:12"><circle cx="244.0" cy="100" r="8" fill="#10B981"/></g><g class="tile" style="--i:13"><circle cx="262.5" cy="100" r="8" fill="#10B981"/></g><g class="tile" style="--i:14"><circle cx="281.0" cy="100" r="8" fill="#F59E0B"/></g><g font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif"><text x="96" y="140" fill="#4F46E5">League phase (8)</text><text x="235" y="140" fill="#047857">Knockouts (7)</text></g><path d="M22 122H170M189 122H281" stroke="#d8d4c8" stroke-width="3" fill="none"/></svg>
+  </figure>
+  <div class="ftxt rv"><h2 id="path-h">Fifteen matches to a perfect Champions League</h2>
+    <p>Since the league-phase format began, a top-eight finisher plays 15 matches on the way to the final: eight league games, then two-legged ties in the round of 16, quarter-finals and semi-finals, and a single final.</p>
+    <p>Going through all 15 without a defeat is a huge ask. Build the strongest back line and midfield you can, because the opposition rating stays high from the first game to the last.</p>
+    <a class="btn btn-primary" href="#play">Start drafting</a></div>
+</section>
+
+<!-- 4. Tips -->
+<section class="wrap" id="tips">
+  <h2>Draft tips for a Champions League run</h2>
+  <div class="cols c3">
+    <div class="tip rv"><svg class="ic"><use href="#i-shield"/></svg><h3>Defence wins two-legged ties</h3><p>A top goalkeeper and back four cut the chance of costly defeats.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-chart"/></svg><h3>Watch your average</h3><p>One weak starter drags the whole team rating down.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-trophy"/></svg><h3>Take the stars</h3><p>Legends rated 95+ in attack are worth the pick when they appear.</p></div>
+  </div>
+</section>
+
+<!-- 5. Rating guide -->
+<section class="wrap" id="ratings">
+  <h2>Team rating guide</h2>
+  <div class="tbl rv"><table><thead><tr><th>Team rating</th><th>What to expect in this simulator</th></tr></thead><tbody>
+    <tr><td>92 and above</td><td>A strong chance of a perfect 15-0 run</td></tr><tr><td>89 to 91</td><td>Trophy contender with a few slips</td></tr><tr><td>85 to 88</td><td>Deep run, with several defeats</td></tr><tr><td>Below 85</td><td>Early exit is likely</td></tr></tbody></table></div>
+  <div class="ad" style="margin-top:2rem" aria-label="Advertisement"><!-- AdSense unit 2 --></div>
+</section>
+
+<!-- 6. More drafts -->
+<section class="wrap" id="more">
+  <h2>More football draft games</h2>
+  <div class="cols c3">
+    <a class="tip rv" href="./8-0-team.html"><svg class="ic"><use href="#i-trophy"/></svg><h3>8-0 World Cup Draft</h3><p>Win eight matches with a national team.</p></a>
+    <a class="tip rv" href="./10-0-gauntlet.html"><svg class="ic"><use href="#i-shield"/></svg><h3>10-0 The Gauntlet Draft</h3><p>Ten opponents, each tougher than the last.</p></a>
+    <a class="tip rv" href="./38-0-premier-league.html"><svg class="ic"><use href="#i-ball"/></svg><h3>38-0 Premier League Draft</h3><p>Chase an unbeaten league season.</p></a>
+  </div>
+</section>
+
+<!-- 7. FAQ (matches schema) -->
+<section class="wrap faq" id="faq">
+  <h2>Champions League draft FAQ</h2>
+  <details><summary>What does 15-0 mean in the Champions League draft?</summary><p>It means going through all 15 matches without a loss for a team that finishes in the top eight of the league phase: eight league games, then two-legged ties in the round of 16, quarter-finals and semi-finals, plus the final. In this simulator a draw still counts as unbeaten.</p></details>
+  <details><summary>Does one defeat end my run?</summary><p>It ends the perfect run, but the simulator plays all 15 matches so you can see your full record and longest unbeaten streak.</p></details>
+  <details><summary>How do I get the best team rating?</summary><p>Pick the highest-rated player available for each open position. Your rating is the average of your 11 players.</p></details>
+  <details><summary>Is the Champions League draft free to play?</summary><p>Yes. It is free, runs in your browser and needs no download or account.</p></details>
+</section>
+</main>
+<div id="site-footer"></div>
+<script>
+window.DRAFT={title:'15-0 Champions League Draft',slug:'15-0-champions-league.html',label:'15-0',matches:15,nopts:true,opp:[72,90],clubs:[
+{n:'Real Madrid 2002',c:'#1e3a8a',p:'Casillas,GK,86;Hierro,DF,87;Roberto Carlos,DF,91;Salgado,DF,85;Makélélé,MF,87;Zidane,MF,96;Figo,MF,92;Raúl,FW,91;Morientes,FW,85'},
+{n:'Barcelona 2009',c:'#A50044',p:'Valdés,GK,83;Alves,DF,86;Puyol,DF,87;Piqué,DF,86;Xavi,MF,92;Iniesta,MF,91;Messi,FW,95;Eto\'o,FW,90'},
+{n:'AC Milan 1989',c:'#FB090B',p:'Galli,GK,84;Tassotti,DF,86;Baresi,DF,94;Maldini,DF,89;Rijkaard,MF,91;Ancelotti,MF,85;Gullit,FW,93;Van Basten,FW,97'},
+{n:'Bayern 2013',c:'#DC052D',p:'Neuer,GK,90;Lahm,DF,89;Dante,DF,85;Alaba,DF,85;Schweinsteiger,MF,88;Martínez,MF,85;Ribéry,FW,92;Robben,FW,91'},
+{n:'Ajax 1995',c:'#D2122E',p:'Van der Sar,GK,87;Reiziger,DF,80;Blind,DF,86;F. de Boer,DF,82;Davids,MF,85;Rijkaard,MF,84;Litmanen,FW,88;Kluivert,FW,84'},
+{n:'Liverpool 2005',c:'#C8102E',p:'Dudek,GK,83;Carragher,DF,85;Hyypiä,DF,86;Finnan,DF,80;Gerrard,MF,91;Alonso,MF,87;Cissé,FW,82;Baroš,FW,81'},
+{n:'Inter 2010',c:'#0068A8',p:'Júlio César,GK,89;Maicon,DF,89;Lúcio,DF,88;Samuel,DF,87;Cambiasso,MF,86;Sneijder,MF,92;Milito,FW,90;Eto\'o,FW,89'},
+{n:'Man City 2023',c:'#6CABDD',p:'Ederson,GK,89;Walker,DF,86;Dias,DF,90;Akanji,DF,84;Rodri,MF,92;De Bruyne,MF,91;Haaland,FW,93;Foden,FW,87'},
+{n:'Juventus 1996',c:'#333333',p:'Peruzzi,GK,86;Ferrara,DF,85;Montero,DF,85;Pessotto,DF,80;Deschamps,MF,86;Paulo Sousa,MF,84;Del Piero,FW,91;Vialli,FW,87'},
+{n:'Real Madrid 2017',c:'#3b4cc0',p:'Navas,GK,86;Carvajal,DF,85;Ramos,DF,90;Varane,DF,87;Casemiro,MF,86;Kroos,MF,89;Modrić,MF,91;Ronaldo,FW,96;Benzema,FW,89'}]};
+</script>
+<script src="./header.js" defer></script><script src="./footer.js" defer></script><script src="./draft.js" defer></script>
+</body>
+</html>
