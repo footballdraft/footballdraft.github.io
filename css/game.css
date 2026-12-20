@@ -37,3 +37,8 @@ th,td{padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--line);fon
 /* Rivalry side picker */
 .sidepick{display:flex;flex-wrap:wrap;gap:.5rem;min-height:44px}
 .vsnote{font-size:.85rem;color:var(--muted);min-height:1.4em;margin-top:-.4rem}
+
+/* Budget meter */
+.bar.b3{grid-template-columns:repeat(3,1fr)}
+.bmeter{width:100%;height:12px;display:block;margin-top:-.4rem}
+#mf{transition:width .4s}
