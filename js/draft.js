@@ -65,14 +65,14 @@
   function sim() {
     var r = avg(), W = 0, D = 0, L = 0, run = 0, best = 0, strip = '';
     for (var m = 1; m <= C.matches; m++) {
-      var o = C.opp[0] + Math.random() * (C.opp[1] - C.opp[0]), df = r - o, x = Math.random();
+      var o = C.ramp ? C.ramp[0] + (C.ramp[1] - C.ramp[0]) * (m - 1) / (C.matches - 1) + (Math.random() - .5) * 3 : C.opp[0] + Math.random() * (C.opp[1] - C.opp[0]), df = r - o, x = Math.random();
       var pl = Math.min(.6, Math.max(.004, .32 - df * .028)), pd = Math.min(.25, Math.max(.02, .2 - df * .008));
       var res = x < pl ? 'L' : x < pl + pd ? 'D' : 'W';
       if (res === 'L') { L++; run = 0; } else { res === 'W' ? W++ : D++; run++; best = Math.max(best, run); }
-      strip += '<i class="' + res + '" title="Match ' + m + ': ' + ({ W: 'Win', D: 'Draw', L: 'Loss' })[res] + '"></i>';
+      strip += '<i class="' + res + '" title="Match ' + m + (C.rounds ? ' (' + C.rounds[m - 1] + ')' : '') + ': ' + ({ W: 'Win', D: 'Draw', L: 'Loss' })[res] + '"></i>';
       if (C.ko && res === 'L') break;
     }
-    var verdict = C.ko && L ? 'Knocked out in match ' + (W + D + L) + ' of ' + C.matches + '. Strengthen your defence and try again.' : L === 0 ? 'Perfect run! Your XI went ' + C.label + ' unbeaten.' : L <= 3 ? 'So close. A title-winning side, but not perfect.' : L <= 8 ? 'A solid season. Upgrade your defence and try again.' : 'A tough campaign. Spin again and chase higher ratings.';
+    var verdict = C.ko && L ? 'Knocked out in match ' + (W + D + L) + ' of ' + C.matches + (C.rounds ? ' by ' + C.rounds[W + D + L - 1] : '') + '. Strengthen your defence and try again.' : L === 0 ? 'Perfect run! Your XI went ' + C.label + ' unbeaten.' : L <= 3 ? 'So close. A title-winning side, but not perfect.' : L <= 8 ? 'A solid season. Upgrade your defence and try again.' : 'A tough campaign. Spin again and chase higher ratings.';
     store('fd_played', load('fd_played') + 1); store('fd_best', Math.max(load('fd_best'), best));
     var el = $('#result'); el.hidden = false;
     el.innerHTML = '<h3>' + W + 'W ' + D + 'D ' + L + 'L' + (C.ko || C.nopts ? '' : ' · ' + (W * 3 + D) + ' pts') + '</h3><p>' + verdict + ' Longest unbeaten run: ' + best + '.</p><div class="strip">' + strip + '</div><div class="acts"><button class="btn btn-primary" id="again" type="button">Play Again</button><button class="btn btn-ghost" id="share" type="button">Copy Result</button></div>';
