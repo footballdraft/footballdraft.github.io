@@ -8,7 +8,7 @@
   var CAP = { GK: 1, DF: 4, MF: 3, FW: 3 }, team = { GK: [], DF: [], MF: [], FW: [] };
   function parse(list) {
     return list.map(function (c) {
-      return { n: c.n, c: c.c, p: c.p.split(';').map(function (s) { var a = s.split(','); return { n: a[0], g: a[1], r: +a[2] }; }) };
+      return { n: c.n, c: c.c, p: c.p.split(';').map(function (s) { var a = s.split(','); return { n: a[0], g: a[1], r: +a[2], $: C.budget ? Math.round(Math.pow(+a[2] - 60, 2) / 32) : 0 }; }) };
     });
   }
   var clubs = parse(C.sides ? C.sides[0].clubs : C.clubs);
@@ -17,6 +17,11 @@
 
   function all() { return [].concat(team.GK, team.DF, team.MF, team.FW); }
   function avg() { var a = all(); return a.length ? a.reduce(function (s, p) { return s + p.r; }, 0) / a.length : 0; }
+  /* Budget helpers: keep enough money back to fill every open slot with the cheapest player in that position */
+  function spent() { return all().reduce(function (s, p) { return s + p.$; }, 0); }
+  function minPrice(g) { var m = 1e9; clubs.forEach(function (c) { c.p.forEach(function (p) { if (p.g === g && p.$ < m) m = p.$; }); }); return m; }
+  function reserve(skip) { var t = 0; Object.keys(CAP).forEach(function (g) { t += Math.max(0, CAP[g] - team[g].length - (skip === g ? 1 : 0)) * minPrice(g); }); return t; }
+  function affordable(p) { return !C.budget || spent() + p.$ + reserve(p.g) <= C.budget; }
   function crest(c) { /* generated SVG shield, no image files */
     return '<svg viewBox="0 0 40 48" width="44" height="52" aria-hidden="true"><path d="M4 4h32v22c0 9-7 15-16 18C11 41 4 35 4 26z" fill="' + c.c + '"/><text x="20" y="29" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">' + c.n.slice(0, 3).toUpperCase() + '</text></svg>';
   }
@@ -32,12 +37,13 @@
     $('#pitch').innerHTML = s;
     $('#rate').textContent = avg() ? avg().toFixed(1) : '0';
     $('#cnt').textContent = all().length + '/11';
+    if (C.budget) { $('#left').textContent = '€' + (C.budget - spent()) + 'M'; $('#mf').setAttribute('width', 300 * spent() / C.budget); }
   }
   function showRoster() {
     var h = '';
     cur.p.forEach(function (p, i) {
-      var ok = team[p.g].length < CAP[p.g];
-      h += '<button type="button" class="pick" data-i="' + i + '"' + (ok ? '' : ' disabled') + '><b>' + p.r + '</b><span>' + p.n + '</span><em>' + p.g + '</em></button>';
+      var ok = team[p.g].length < CAP[p.g] && affordable(p);
+      h += '<button type="button" class="pick" data-i="' + i + '"' + (ok ? '' : ' disabled') + '><b>' + p.r + '</b><span>' + p.n + '</span><em>' + p.g + (C.budget ? ' · €' + p.$ + 'M' : '') + '</em></button>';
     });
     $('#roster').innerHTML = h;
   }
@@ -52,13 +58,13 @@
       $('#club').textContent = c.n; $('#crest').innerHTML = crest(c);
       if (step < total) return setTimeout(tick, 45 + step * step * 0.9);
       cur = clubs[t]; busy = false;
-      var any = cur.p.some(function (p) { return team[p.g].length < CAP[p.g]; });
+      var any = cur.p.some(function (p) { return team[p.g].length < CAP[p.g] && affordable(p); });
       if (!any) { $('#status').textContent = 'No fit for your open slots. Spinning again...'; return setTimeout(function () { $('#spin').disabled = false; spin(); }, 900); }
       $('#status').textContent = 'Pick one player for an open slot.'; showRoster();
     })();
   }
   function pick(i) {
-    var p = cur.p[i]; if (!p || team[p.g].length >= CAP[p.g]) return;
+    var p = cur.p[i]; if (!p || team[p.g].length >= CAP[p.g] || !affordable(p)) return;
     team[p.g].push(p); cur = null; $('#roster').innerHTML = ''; pitch();
     full = all().length === 11; $('#spin').disabled = false;
     $('#status').textContent = full ? 'Your XI is ready.' : 'Spin again for your next pick.';
