@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>34-0 Bundesliga Draft – Free German League Simulator</title>
+<meta name="description" content="Draft a Bundesliga XI from famous German title-winning squads and simulate a 34-match season. Can your team go 34-0? Free to play in your browser.">
+<link rel="canonical" href="https://footballdraft.github.io/34-0-bundesliga">
+<meta name="theme-color" content="#FAF9F6">
+<meta property="og:type" content="website"><meta property="og:site_name" content="FootballDraft">
+<meta property="og:title" content="34-0 Bundesliga Draft – Free Football Draft Game">
+<meta property="og:description" content="Spin a club, draft your XI and try to go unbeaten for 34 matches.">
+<meta property="og:url" content="https://footballdraft.github.io/34-0-bundesliga">
+<meta property="og:image" content="https://footballdraft.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="34-0 Bundesliga Draft"><meta name="twitter:description" content="Draft your XI and chase a perfect 34-match season.">
+<meta name="twitter:image" content="https://footballdraft.github.io/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
+<link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/game.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","@id":"https://footballdraft.github.io/34-0-bundesliga","url":"https://footballdraft.github.io/34-0-bundesliga","name":"34-0 Bundesliga Draft","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","isPartOf":{"@id":"https://footballdraft.github.io/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Draft a Bundesliga XI from famous squads and simulate a 34-match season."},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FootballDraft","item":"https://footballdraft.github.io/"},{"@type":"ListItem","position":2,"name":"34-0 Bundesliga Draft","item":"https://footballdraft.github.io/34-0-bundesliga"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What does 34-0 mean in the Bundesliga draft?","acceptedAnswer":{"@type":"Answer","text":"It means going through all 34 matches without a single loss. Draws are allowed, but any defeat ends the perfect run."}},
+{"@type":"Question","name":"How is my team rating calculated?","acceptedAnswer":{"@type":"Answer","text":"Your rating is the average of the 11 players you draft. The higher it is compared with the opposition, the less likely you are to lose."}},
+{"@type":"Question","name":"Can I choose any player I want?","acceptedAnswer":{"@type":"Answer","text":"No. Each spin gives you one club squad and you pick one player from it who fits an open position."}},
+{"@type":"Question","name":"Is the Bundesliga draft free?","acceptedAnswer":{"@type":"Answer","text":"Yes, it is free, runs in your browser and needs no sign-up."}}]}]}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8l3 2-1 4h-4l-1-4zM12 3v5M21 10l-6 0M18 19l-4-5M6 19l4-5M3 10l6 0"/></symbol>
+<symbol id="i-spin" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 20h8"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+
+<!-- 1. Intro + game -->
+<section class="wrap gp-head">
+  <p class="crumbs"><a href="./">FootballDraft</a> / 34-0 Bundesliga Draft</p>
+  <h1>34-0 Bundesliga Draft</h1>
+  <p>Spin a famous Bundesliga squad, pick one player at a time and build an XI strong enough to go unbeaten for 34 matches. Free to play, right in your browser.</p>
+</section>
+<section class="wrap" id="play" style="padding-top:0">
+  <div class="gamebox card">
+    <svg id="pitch" viewBox="0 0 300 360" role="img" aria-label="Your drafted 4-3-3 lineup"></svg>
+    <div class="ctl">
+      <div class="bar"><div><b id="rate">0</b><span>Team rating</span></div><div><b id="cnt">0/11</b><span>Players picked</span></div></div>
+      <div class="clubrow"><div id="crest" class="crestbox"></div><div><b id="club">Spin to reveal a club</b><span id="status">Pick one player each spin.</span></div></div>
+      <div id="roster" class="roster" aria-live="polite"></div>
+      <button id="spin" class="btn btn-gold" type="button">Spin a Club</button>
+      <div id="result" hidden></div>
+    </div>
+  </div>
+</section>
+<div class="wrap"><div class="ad" aria-label="Advertisement"><!-- AdSense unit 1 --></div></div>
+
+<!-- 2. How to play -->
+<section class="wrap" id="how">
+  <h2>How to play the 34-0 Bundesliga draft</h2>
+  <div class="cols c4">
+    <div class="tip rv"><svg class="ic"><use href="#i-spin"/></svg><h3>Spin a club</h3><p>Each spin shows a famous Bundesliga squad.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-check"/></svg><h3>Pick a player</h3><p>Choose one who fits an open goalkeeper, defender, midfield or attack slot.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-ball"/></svg><h3>Fill your XI</h3><p>Repeat until all 11 spots are filled in a 4-3-3.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-trophy"/></svg><h3>Simulate</h3><p>Play 34 matches and see if you stay unbeaten.</p></div>
+  </div>
+</section>
+
+<!-- 3. Image + text -->
+<section class="feature wrap" id="why" aria-labelledby="why-h">
+  <figure class="fig rv">
+    <svg class="draw" viewBox="0 0 300 200" role="img" aria-labelledby="wt"><title id="wt">Line chart showing the chance of staying unbeaten falling with every match</title>
+    <rect x="1" y="1" width="298" height="198" rx="14" fill="#fff"/><path d="M30 20V170H280" fill="none" stroke="#d8d4c8" stroke-width="2"/>
+    <path class="ln" d="M30 30C80 40 120 80 160 120S240 160 280 166" fill="none" stroke="#4F46E5" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="30" cy="30" r="6" fill="#10B981"/><circle cx="280" cy="166" r="6" fill="#F59E0B"/>
+    <text x="40" y="22" font-size="12" font-weight="700" fill="#047857">Match 1</text><text x="212" y="152" font-size="12" font-weight="700" fill="#b45309">Match 34</text>
+    <text x="150" y="192" text-anchor="middle" font-size="12" fill="#615f73">Chance of staying unbeaten</text></svg>
+  </figure>
+  <div class="ftxt rv"><h2 id="why-h">Leverkusen proved an unbeaten Bundesliga season is possible</h2>
+    <p>Bayer Leverkusen finished the 2023-24 Bundesliga season unbeaten with 28 wins and 6 draws, the first unbeaten champion in the league's history. It shows a perfect 34-match run can be done, but only by an exceptional side.</p>
+    <p>In this simulator a higher team rating cuts the loss chance in every match. Draft the best player at every position and chase 34-0.</p>
+    <a class="btn btn-primary" href="#play">Start drafting</a></div>
+</section>
+
+<!-- 4. Tips -->
+<section class="wrap" id="tips">
+  <h2>Draft tips for an unbeaten season</h2>
+  <div class="cols c3">
+    <div class="tip rv"><svg class="ic"><use href="#i-shield"/></svg><h3>Lock down the back line</h3><p>A goalkeeper and four defenders rated 85+ keep losses rare.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-chart"/></svg><h3>Chase the average</h3><p>Every pick counts equally, so avoid leaving one weak spot.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-spin"/></svg><h3>Be selective</h3><p>If the best option is only a 80, it is fine to take the highest-rated fit and move on.</p></div>
+  </div>
+</section>
+
+<!-- 5. Rating guide -->
+<section class="wrap" id="ratings">
+  <h2>Team rating guide</h2>
+  <div class="tbl rv"><table><thead><tr><th>Team rating</th><th>What to expect in this simulator</th></tr></thead><tbody>
+    <tr><td>92 and above</td><td>A realistic chance of going unbeaten</td></tr>
+    <tr><td>89 to 91</td><td>Title contender with a few slips</td></tr>
+    <tr><td>85 to 88</td><td>Top four, with plenty of defeats</td></tr>
+    <tr><td>Below 85</td><td>Mid-table at best</td></tr></tbody></table></div>
+  <div class="ad" style="margin-top:2rem" aria-label="Advertisement"><!-- AdSense unit 2 --></div>
+</section>
+
+<!-- 6. More drafts -->
+<section class="wrap" id="more">
+  <h2>More football draft games</h2>
+  <div class="cols c3">
+    <a class="tip rv" href="./38-0-premier-league"><svg class="ic"><use href="#i-ball"/></svg><h3>38-0 Premier League Draft</h3><p>Chase an unbeaten English season.</p></a>
+    <a class="tip rv" href="./15-0-champions-league"><svg class="ic"><use href="#i-trophy"/></svg><h3>15-0 Champions League Draft</h3><p>Go perfect from the group stage to the final.</p></a>
+    <a class="tip rv" href="./daily-draft"><svg class="ic"><use href="#i-check"/></svg><h3>Daily Football Draft</h3><p>One new challenge every day.</p></a>
+  </div>
+</section>
+
+<!-- 7. FAQ (matches schema) -->
+<section class="wrap faq" id="faq">
+  <h2>Bundesliga draft FAQ</h2>
+  <details><summary>What does 34-0 mean in the Bundesliga draft?</summary><p>It means going through all 34 matches without a single loss. Draws are allowed, but any defeat ends the perfect run.</p></details>
+  <details><summary>How is my team rating calculated?</summary><p>Your rating is the average of the 11 players you draft. The higher it is compared with the opposition, the less likely you are to lose.</p></details>
+  <details><summary>Can I choose any player I want?</summary><p>No. Each spin gives you one club squad and you pick one player from it who fits an open position.</p></details>
+  <details><summary>Is the Bundesliga draft free?</summary><p>Yes, it is free, runs in your browser and needs no sign-up.</p></details>
+</section>
+</main>
+<div id="site-footer"></div>
+<script>
+window.DRAFT={title:'34-0 Bundesliga Draft',slug:'34-0-bundesliga',label:'34-0',matches:34,opp:[70,88],clubs:[
+{n:'Bayern 2012-13',c:'#DC052D',p:'Neuer,GK,90;Lahm,DF,89;Dante,DF,85;Alaba,DF,85;Boateng,DF,86;Schweinsteiger,MF,88;Martínez,MF,85;Müller,FW,87;Ribéry,FW,92;Robben,FW,91;Mandžukić,FW,86'},
+{n:'Bayern 2019-20',c:'#b8001f',p:'Neuer,GK,91;Pavard,DF,83;Boateng,DF,83;Alaba,DF,87;Davies,DF,85;Kimmich,MF,89;Goretzka,MF,86;Thiago,MF,88;Gnabry,FW,87;Lewandowski,FW,95;Coman,FW,85'},
+{n:'Leverkusen 2023-24',c:'#E32219',p:'Hradecký,GK,84;Tah,DF,86;Tapsoba,DF,84;Hincapié,DF,83;Frimpong,DF,85;Grimaldo,DF,87;Xhaka,MF,87;Palacios,MF,83;Wirtz,MF,89;Boniface,FW,85;Schick,FW,85'},
+{n:'Dortmund 2011-12',c:'#c99700',p:'Weidenfeller,GK,82;Piszczek,DF,84;Hummels,DF,87;Subotić,DF,82;Schmelzer,DF,81;Kehl,MF,82;Götze,MF,85;Kagawa,MF,87;Lewandowski,FW,88;Barrios,FW,83'},
+{n:'Dortmund 2012-13',c:'#b38600',p:'Weidenfeller,GK,82;Piszczek,DF,85;Hummels,DF,89;Subotić,DF,82;Schmelzer,DF,82;Gündoğan,MF,86;Bender,MF,84;Götze,MF,88;Reus,FW,90;Lewandowski,FW,92'},
+{n:'Bayern 2000-01',c:'#a30020',p:'Kahn,GK,93;Linke,DF,84;Kuffour,DF,84;Sagnol,DF,83;Lizarazu,DF,85;Effenberg,MF,88;Jeremies,MF,82;Scholl,MF,85;Elber,FW,88;Jancker,FW,82'},
+{n:'Bayern 1973-74',c:'#c8102e',p:'Maier,GK,90;Beckenbauer,DF,96;Schwarzenbeck,DF,86;Breitner,DF,86;Roth,MF,84;Zobel,MF,82;Müller,FW,94;Hoeneß,FW,87'},
+{n:'Gladbach 1976-77',c:'#2d8a3e',p:'Kleff,GK,83;Vogts,DF,90;Wittkamp,DF,82;Stielike,DF,86;Bonhof,MF,87;Wimmer,MF,84;Heynckes,FW,87;Simonsen,FW,90;Danner,FW,84'},
+{n:'Werder Bremen 2003-04',c:'#1d8348',p:'Reinke,GK,80;Ismaël,DF,85;Krstajić,DF,83;Baumann,DF,80;Ernst,MF,84;Micoud,MF,88;Borowski,MF,82;Klose,FW,87;Ailton,FW,90'},
+{n:'Wolfsburg 2008-09',c:'#4f9a22',p:'Benaglio,GK,83;Barzagli,DF,86;Šimůnek,DF,80;Riether,DF,78;Josué,MF,82;Misimović,MF,87;Gentner,MF,82;Grafite,FW,88;Džeko,FW,90'}]};
+</script>
+<script src="js/header.js" defer></script><script src="js/footer.js" defer></script><script src="js/draft.js" defer></script>
+</body>
+</html>
