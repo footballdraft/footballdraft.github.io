@@ -33,3 +33,7 @@ a.tip{text-decoration:none;transition:transform .25s,border-color .25s}a.tip:hov
 th,td{padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--line);font-size:.95rem}th{background:#f3f1ff;font-family:var(--head)}
 .draw .ln{stroke-dasharray:420;stroke-dashoffset:0}.fig.in .draw .ln{animation:ln 2s ease backwards}
 @keyframes ln{from{stroke-dashoffset:420}}
+
+/* Rivalry side picker */
+.sidepick{display:flex;flex-wrap:wrap;gap:.5rem;min-height:44px}
+.vsnote{font-size:.85rem;color:var(--muted);min-height:1.4em;margin-top:-.4rem}
