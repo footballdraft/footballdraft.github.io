@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All-Time Legends XI Draft – Free Greatest XI Game</title>
+<meta name="description" content="Draft the greatest players in football history into one XI and face six legendary all-time teams. Free football draft game, no sign-up needed.">
+<link rel="canonical" href="https://footballdraft.github.io/all-time-legends">
+<meta name="theme-color" content="#FAF9F6">
+<meta property="og:type" content="website"><meta property="og:site_name" content="FootballDraft">
+<meta property="og:title" content="All-Time Legends XI Draft – Free Football Draft Game">
+<meta property="og:description" content="Draft football's greatest legends and take on six all-time XIs.">
+<meta property="og:url" content="https://footballdraft.github.io/all-time-legends">
+<meta property="og:image" content="https://footballdraft.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="All-Time Legends XI Draft"><meta name="twitter:description" content="Draft an all-time legends XI.">
+<meta name="twitter:image" content="https://footballdraft.github.io/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
+<link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/game.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","@id":"https://footballdraft.github.io/all-time-legends","url":"https://footballdraft.github.io/all-time-legends","name":"All-Time Legends XI Draft","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","isPartOf":{"@id":"https://footballdraft.github.io/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Draft football legends from every era and simulate six matches against all-time XIs."},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FootballDraft","item":"https://footballdraft.github.io/"},{"@type":"ListItem","position":2,"name":"All-Time Legends XI Draft","item":"https://footballdraft.github.io/all-time-legends"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How does the All-Time Legends draft work?","acceptedAnswer":{"@type":"Answer","text":"You spin an era or group of legends, pick one player for an open position, and repeat until your XI is full. Then your team plays six all-time XIs, and a draw still counts as unbeaten."}},
+{"@type":"Question","name":"What happens if my team loses a match?","acceptedAnswer":{"@type":"Answer","text":"One loss ends your run, and the simulator shows which opponent knocked you out."}},
+{"@type":"Question","name":"How do I get the best team rating?","acceptedAnswer":{"@type":"Answer","text":"Pick the highest-rated player available for each open position. Your rating is the average of your 11 players."}},
+{"@type":"Question","name":"Is the All-Time Legends draft free to play?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free, runs in your browser and needs no download or account."}}]}]}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8l3 2-1 4h-4l-1-4zM12 3v5M21 10l-6 0M18 19l-4-5M6 19l4-5M3 10l6 0"/></symbol>
+<symbol id="i-spin" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 20h8"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+
+<!-- 1. Intro + game -->
+<section class="wrap gp-head">
+  <p class="crumbs"><a href="./">FootballDraft</a> / All-Time Legends XI Draft</p>
+  <h1>All-Time Legends XI Draft</h1>
+  <p>Spin an era of football legends, pick one player at a time and build the greatest XI ever drafted. Then see if it can beat six all-time teams in a row.</p>
+</section>
+<section class="wrap" id="play" style="padding-top:0">
+  <div class="gamebox card">
+    <svg id="pitch" viewBox="0 0 300 360" role="img" aria-label="Your drafted 4-3-3 lineup"></svg>
+    <div class="ctl">
+      <div class="bar"><div><b id="rate">0</b><span>Team rating</span></div><div><b id="cnt">0/11</b><span>Players picked</span></div></div>
+      <div class="clubrow"><div id="crest" class="crestbox"></div><div><b id="club">Spin to reveal an era</b><span id="status">Pick one player each spin.</span></div></div>
+      <div id="roster" class="roster" aria-live="polite"></div>
+      <button id="spin" class="btn btn-gold" type="button">Spin a Club</button>
+      <div id="result" hidden></div>
+    </div>
+  </div>
+</section>
+<div class="wrap"><div class="ad" aria-label="Advertisement"><!-- AdSense unit 1 --></div></div>
+
+<!-- 2. How to play -->
+<section class="wrap" id="how">
+  <h2>How to play the All-Time Legends XI draft</h2>
+  <div class="cols c4">
+    <div class="tip rv"><svg class="ic"><use href="#i-spin"/></svg><h3>Spin an era</h3><p>Each spin reveals legends from a decade or a position group.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-check"/></svg><h3>Pick a player</h3><p>Choose one who fits an open goalkeeper, defender, midfield or attack slot.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-ball"/></svg><h3>Build your XI</h3><p>Fill all 11 spots in a 4-3-3 formation.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-trophy"/></svg><h3>Face six all-time XIs</h3><p>Beat them all to go 6-0.</p></div>
+  </div>
+</section>
+
+<!-- 3. Image + text -->
+<section class="feature wrap" id="path" aria-labelledby="path-h">
+  <figure class="fig rv">
+    <svg viewBox="0 0 300 200" role="img" aria-labelledby="pt"><title id="pt">Six medals for legends from the 1950s to the 2000s</title><path d="M32 100H267" stroke="#d8d4c8" stroke-width="3"/><g class="tile" style="--i:0"><circle cx="32" cy="100" r="21" fill="#4F46E5"/><text x="32" y="105" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">50s</text></g><g class="tile" style="--i:1"><circle cx="79" cy="100" r="21" fill="#10B981"/><text x="79" y="105" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">60s</text></g><g class="tile" style="--i:2"><circle cx="126" cy="100" r="21" fill="#4F46E5"/><text x="126" y="105" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">70s</text></g><g class="tile" style="--i:3"><circle cx="173" cy="100" r="21" fill="#10B981"/><text x="173" y="105" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">80s</text></g><g class="tile" style="--i:4"><circle cx="220" cy="100" r="21" fill="#4F46E5"/><text x="220" y="105" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">90s</text></g><g class="tile" style="--i:5"><circle cx="267" cy="100" r="21" fill="#F59E0B"/><text x="267" y="105" text-anchor="middle" font-size="13" font-weight="800" fill="#3a2600">00s</text></g><text x="150" y="160" text-anchor="middle" font-size="13" font-weight="700" font-family="Inter,sans-serif" fill="#615f73">Legends from every era, one XI</text></svg>
+  </figure>
+  <div class="ftxt rv"><h2 id="path-h">Football's greatest players, together in one XI</h2>
+    <p>Pelé, Maradona, Cruyff, Zidane, Messi and more can all end up in the same lineup. Spin an era, pick one legend and build a dream team that could never have played together.</p>
+    <p>Then it faces six legendary all-time XIs, each stronger than the last. A single defeat ends the run, so balance your stars with strong defenders.</p>
+    <a class="btn btn-primary" href="#play">Start drafting</a></div>
+</section>
+
+<!-- 4. Tips -->
+<section class="wrap" id="tips">
+  <h2>Draft tips for the greatest XI</h2>
+  <div class="cols c3">
+    <div class="tip rv"><svg class="ic"><use href="#i-shield"/></svg><h3>Mind the balance</h3><p>Groups like The Defensive Wall only fill certain slots, so keep your open positions in mind.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-chart"/></svg><h3>Watch your average</h3><p>One weak starter drags the whole team rating down.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-trophy"/></svg><h3>Take the stars</h3><p>Legends rated 95+ in attack are worth the pick when they appear.</p></div>
+  </div>
+</section>
+
+<!-- 5. Rating guide -->
+<section class="wrap" id="ratings">
+  <h2>Team rating guide</h2>
+  <div class="tbl rv"><table><thead><tr><th>Team rating</th><th>What to expect in this simulator</th></tr></thead><tbody>
+    <tr><td>95 and above</td><td>A strong chance of beating all six</td></tr><tr><td>92 to 94</td><td>Contender, but likely to slip late</td></tr><tr><td>88 to 91</td><td>Beats the early XIs, then falls</td></tr><tr><td>Below 88</td><td>Out in the first few matches</td></tr></tbody></table></div>
+  <div class="ad" style="margin-top:2rem" aria-label="Advertisement"><!-- AdSense unit 2 --></div>
+</section>
+
+<!-- 6. More drafts -->
+<section class="wrap" id="more">
+  <h2>More football draft games</h2>
+  <div class="cols c3">
+    <a class="tip rv" href="./10-0-gauntlet"><svg class="ic"><use href="#i-shield"/></svg><h3>10-0 The Gauntlet Draft</h3><p>Ten opponents, each tougher than the last.</p></a>
+    <a class="tip rv" href="./rivalry-draft"><svg class="ic"><use href="#i-ball"/></svg><h3>El Clásico / Rivalry Draft</h3><p>Beat your biggest rival head to head.</p></a>
+    <a class="tip rv" href="./fut-card-draft"><svg class="ic"><use href="#i-chart"/></svg><h3>FUT-Style Card Draft</h3><p>Chase the highest team rating.</p></a>
+  </div>
+</section>
+
+<!-- 7. FAQ (matches schema) -->
+<section class="wrap faq" id="faq">
+  <h2>All-Time Legends draft FAQ</h2>
+  <details><summary>How does the All-Time Legends draft work?</summary><p>You spin an era or group of legends, pick one player for an open position, and repeat until your XI is full. Then your team plays six all-time XIs, and a draw still counts as unbeaten.</p></details>
+  <details><summary>What happens if my team loses a match?</summary><p>One loss ends your run, and the simulator shows which opponent knocked you out.</p></details>
+  <details><summary>How do I get the best team rating?</summary><p>Pick the highest-rated player available for each open position. Your rating is the average of your 11 players.</p></details>
+  <details><summary>Is the All-Time Legends draft free to play?</summary><p>Yes. It is free, runs in your browser and needs no download or account.</p></details>
+</section>
+</main>
+<div id="site-footer"></div>
+<script>
+window.DRAFT={title:'All-Time Legends XI Draft',slug:'all-time-legends',label:'6-0',matches:6,ko:true,ramp:[78,92],rounds:['The Pioneers XI','The Golden Age XI','The Total Football XI','The Maestros XI','The Galácticos XI','The Greatest XI Ever'],clubs:[
+{n:'The 1950s',c:'#4F46E5',p:'Yashin,GK,96;Djalma Santos,DF,90;Nílton Santos,DF,91;Kopa,MF,88;Bozsik,MF,86;Di Stéfano,FW,96;Puskás,FW,96;Garrincha,FW,93'},
+{n:'The 1960s',c:'#10B981',p:'Banks,GK,92;Facchetti,DF,90;Moore,DF,91;Burgnich,DF,85;Charlton,MF,93;Rivera,MF,88;Eusébio,FW,94;Best,FW,93;Pelé,FW,98'},
+{n:'The 1970s',c:'#6366f1',p:'Maier,GK,90;Beckenbauer,DF,96;Vogts,DF,90;Carlos Alberto,DF,89;Rivelino,MF,90;Neeskens,MF,89;Cruyff,FW,97;Müller,FW,94'},
+{n:'The 1980s',c:'#0ea5e9',p:'Zoff,GK,90;Scirea,DF,92;Baresi,DF,93;Brehme,DF,85;Platini,MF,95;Zico,MF,93;Sócrates,MF,90;Maradona,FW,98;Rummenigge,FW,91'},
+{n:'The 1990s',c:'#e11d48',p:'Schmeichel,GK,91;Maldini,DF,94;Cafu,DF,88;Roberto Carlos,DF,91;Matthäus,MF,92;Zidane,MF,96;Baggio,FW,92;Romário,FW,93;Ronaldo,FW,96'},
+{n:'The 2000s',c:'#d97706',p:'Buffon,GK,93;Cannavaro,DF,94;Nesta,DF,91;Lahm,DF,89;Pirlo,MF,92;Xavi,MF,93;Kaká,MF,92;Henry,FW,96;Ronaldinho,FW,95;Shevchenko,FW,93'},
+{n:'The 2010s',c:'#0d9488',p:'Neuer,GK,93;Ramos,DF,91;Piqué,DF,88;Marcelo,DF,88;Iniesta,MF,93;Modrić,MF,92;Kroos,MF,90;Messi,FW,99;Ronaldo,FW,97;Lewandowski,FW,94'},
+{n:'The 2020s',c:'#7c3aed',p:'Courtois,GK,92;Van Dijk,DF,92;Dias,DF,90;Alexander-Arnold,DF,88;Hakimi,DF,87;Rodri,MF,92;De Bruyne,MF,92;Bellingham,MF,89;Mbappé,FW,95;Haaland,FW,94'},
+{n:'The Defensive Wall',c:'#475569',p:'Yashin,GK,96;Banks,GK,92;Beckenbauer,DF,96;Maldini,DF,94;Cannavaro,DF,94;Baresi,DF,93;Moore,DF,91;Roberto Carlos,DF,91'},
+{n:'The Goal Machines',c:'#dc2626',p:'Messi,FW,99;Pelé,FW,98;Maradona,FW,98;Cruyff,FW,97;Ronaldo,FW,96;Puskás,FW,96;Henry,FW,96;Van Basten,FW,95'}]};
+</script>
+<script src="js/header.js" defer></script><script src="js/footer.js" defer></script><script src="js/draft.js" defer></script>
+</body>
+</html>
