@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Clásico / Rivalry Draft – Free Real Madrid vs Barcelona Game</title>
+<meta name="description" content="Pick Real Madrid or Barcelona, draft an XI from their greatest squads and beat the rival in a five-match Clásico series. Free football draft game.">
+<link rel="canonical" href="https://footballdraft.github.io/rivalry-draft">
+<meta name="theme-color" content="#FAF9F6">
+<meta property="og:type" content="website"><meta property="og:site_name" content="FootballDraft">
+<meta property="og:title" content="El Clásico / Rivalry Draft – Free Football Draft Game">
+<meta property="og:description" content="Pick a side and beat your biggest rival in a five-match Clásico series.">
+<meta property="og:url" content="https://footballdraft.github.io/rivalry-draft">
+<meta property="og:image" content="https://footballdraft.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="El Clásico / Rivalry Draft"><meta name="twitter:description" content="Pick a side and win the Clásico series.">
+<meta name="twitter:image" content="https://footballdraft.github.io/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
+<link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/game.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","@id":"https://footballdraft.github.io/rivalry-draft","url":"https://footballdraft.github.io/rivalry-draft","name":"El Clásico / Rivalry Draft","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","isPartOf":{"@id":"https://footballdraft.github.io/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Choose Real Madrid or Barcelona, draft an XI from their greatest squads and simulate a five-match series against the rival."},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FootballDraft","item":"https://footballdraft.github.io/"},{"@type":"ListItem","position":2,"name":"El Clásico / Rivalry Draft","item":"https://footballdraft.github.io/rivalry-draft"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How does the Rivalry draft work?","acceptedAnswer":{"@type":"Answer","text":"Choose Real Madrid or Barcelona, then spin that club's greatest squads and pick one player per spin. Your finished XI plays a five-match series against the rival's legends, and you win if you take more wins than defeats."}},
+{"@type":"Question","name":"What happens if my team loses a match?","acceptedAnswer":{"@type":"Answer","text":"It does not end the series. All five matches are played, and you win the series if you finish with more wins than defeats."}},
+{"@type":"Question","name":"How do I get the best team rating?","acceptedAnswer":{"@type":"Answer","text":"Pick the highest-rated player available for each open position. Your rating is the average of your 11 players."}},
+{"@type":"Question","name":"Is the Rivalry draft free to play?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free, runs in your browser and needs no download or account."}}]}]}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8l3 2-1 4h-4l-1-4zM12 3v5M21 10l-6 0M18 19l-4-5M6 19l4-5M3 10l6 0"/></symbol>
+<symbol id="i-spin" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 20h8"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+
+<!-- 1. Intro + game -->
+<section class="wrap gp-head">
+  <p class="crumbs"><a href="./">FootballDraft</a> / El Clásico / Rivalry Draft</p>
+  <h1>El Clásico / Rivalry Draft</h1>
+  <p>Choose Real Madrid or Barcelona, spin through their greatest squads and build your XI. Then take on the rival's legends in a five-match Clásico series.</p>
+</section>
+<section class="wrap" id="play" style="padding-top:0">
+  <div class="gamebox card">
+    <svg id="pitch" viewBox="0 0 300 360" role="img" aria-label="Your drafted 4-3-3 lineup"></svg>
+    <div class="ctl">
+      <div class="sidepick" id="sides" role="group" aria-label="Choose your club"></div><p class="vsnote" id="vs"></p>
+      <div class="bar"><div><b id="rate">0</b><span>Team rating</span></div><div><b id="cnt">0/11</b><span>Players picked</span></div></div>
+      <div class="clubrow"><div id="crest" class="crestbox"></div><div><b id="club">Spin to reveal a squad</b><span id="status">Pick one player each spin.</span></div></div>
+      <div id="roster" class="roster" aria-live="polite"></div>
+      <button id="spin" class="btn btn-gold" type="button">Spin a Club</button>
+      <div id="result" hidden></div>
+    </div>
+  </div>
+</section>
+<div class="wrap"><div class="ad" aria-label="Advertisement"><!-- AdSense unit 1 --></div></div>
+
+<!-- 2. How to play -->
+<section class="wrap" id="how">
+  <h2>How to play the Rivalry draft</h2>
+  <div class="cols c4">
+    <div class="tip rv"><svg class="ic"><use href="#i-spin"/></svg><h3>Pick a side</h3><p>Choose Real Madrid or Barcelona, then spin their squads.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-check"/></svg><h3>Pick a player</h3><p>Choose one who fits an open goalkeeper, defender, midfield or attack slot.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-ball"/></svg><h3>Build your XI</h3><p>Fill all 11 spots in a 4-3-3 formation.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-trophy"/></svg><h3>Win the series</h3><p>Beat the rival over five matches.</p></div>
+  </div>
+</section>
+
+<!-- 3. Image + text -->
+<section class="feature wrap" id="path" aria-labelledby="path-h">
+  <figure class="fig rv">
+    <svg viewBox="0 0 300 200" role="img" aria-labelledby="pt"><title id="pt">Two club shields facing each other with a VS badge</title><g class="slide-l"><path d="M30 40h80v52c0 24-18 40-40 50-22-10-40-26-40-50z" fill="#1e3a8a"/><text x="70" y="96" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">RMA</text></g><g class="slide-r"><path d="M190 40h80v52c0 24-18 40-40 50-22-10-40-26-40-50z" fill="#A50044"/><text x="230" y="96" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">FCB</text></g><g class="vs"><circle cx="150" cy="90" r="24" fill="#F59E0B"/><text x="150" y="98" text-anchor="middle" font-size="20" font-weight="800" fill="#3a2600">VS</text></g><text x="150" y="182" text-anchor="middle" font-size="13" font-weight="700" font-family="Inter,sans-serif" fill="#615f73">Best of five matches</text></svg>
+  </figure>
+  <div class="ftxt rv"><h2 id="path-h">One of football's biggest rivalries, settled by your XI</h2>
+    <p>El Clásico between Real Madrid and Barcelona is one of the sport's most famous fixtures. Here you pick a side, draft from its greatest squads and prove whose legends are better.</p>
+    <p>Your XI plays five matches against the rival's legends, rated about 92. Finish with more wins than defeats and the series is yours.</p>
+    <a class="btn btn-primary" href="#play">Start drafting</a></div>
+</section>
+
+<!-- 4. Tips -->
+<section class="wrap" id="tips">
+  <h2>Draft tips for beating your rival</h2>
+  <div class="cols c3">
+    <div class="tip rv"><svg class="ic"><use href="#i-shield"/></svg><h3>Know your rival</h3><p>The opposition legends are rated about 92, so aim for a team rating above that.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-chart"/></svg><h3>Watch your average</h3><p>One weak starter drags the whole team rating down.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-trophy"/></svg><h3>Take the stars</h3><p>Legends rated 95+ in attack are worth the pick when they appear.</p></div>
+  </div>
+</section>
+
+<!-- 5. Rating guide -->
+<section class="wrap" id="ratings">
+  <h2>Team rating guide</h2>
+  <div class="tbl rv"><table><thead><tr><th>Team rating</th><th>What to expect in this simulator</th></tr></thead><tbody>
+    <tr><td>95 and above</td><td>Clear favourite to win the series</td></tr><tr><td>92 to 94</td><td>A slight edge over the rival</td></tr><tr><td>89 to 91</td><td>Close to a coin flip</td></tr><tr><td>Below 89</td><td>The rival is favoured</td></tr></tbody></table></div>
+  <div class="ad" style="margin-top:2rem" aria-label="Advertisement"><!-- AdSense unit 2 --></div>
+</section>
+
+<!-- 6. More drafts -->
+<section class="wrap" id="more">
+  <h2>More football draft games</h2>
+  <div class="cols c3">
+    <a class="tip rv" href="./all-time-legends"><svg class="ic"><use href="#i-trophy"/></svg><h3>All-Time Legends XI Draft</h3><p>Pick from the greatest players in history.</p></a>
+    <a class="tip rv" href="./10-0-gauntlet"><svg class="ic"><use href="#i-shield"/></svg><h3>10-0 The Gauntlet Draft</h3><p>Ten opponents, each tougher than the last.</p></a>
+    <a class="tip rv" href="./fut-card-draft"><svg class="ic"><use href="#i-chart"/></svg><h3>FUT-Style Card Draft</h3><p>Chase the highest team rating.</p></a>
+  </div>
+</section>
+
+<!-- 7. FAQ (matches schema) -->
+<section class="wrap faq" id="faq">
+  <h2>Rivalry draft FAQ</h2>
+  <details><summary>How does the Rivalry draft work?</summary><p>Choose Real Madrid or Barcelona, then spin that club's greatest squads and pick one player per spin. Your finished XI plays a five-match series against the rival's legends, and you win if you take more wins than defeats.</p></details>
+  <details><summary>What happens if my team loses a match?</summary><p>It does not end the series. All five matches are played, and you win the series if you finish with more wins than defeats.</p></details>
+  <details><summary>How do I get the best team rating?</summary><p>Pick the highest-rated player available for each open position. Your rating is the average of your 11 players.</p></details>
+  <details><summary>Is the Rivalry draft free to play?</summary><p>Yes. It is free, runs in your browser and needs no download or account.</p></details>
+</section>
+</main>
+<div id="site-footer"></div>
+<script>
+window.DRAFT={title:'El Clásico / Rivalry Draft',slug:'rivalry-draft',label:'5-0',matches:5,nopts:true,sides:[
+{label:'Play as Real Madrid',vs:{name:'Barcelona legends',rating:92},clubs:[
+{n:'Real Madrid 1956-60',c:'#1e3a8a',p:'Alonso,GK,84;Marquitos,DF,85;Santamaría,DF,90;Lesmes,DF,82;Zárraga,MF,84;Kopa,MF,88;Gento,FW,92;Di Stéfano,FW,96;Puskás,FW,96'},
+{n:'Real Madrid 1988-89',c:'#27489e',p:'Buyo,GK,83;Chendo,DF,82;Sanchis,DF,85;Gordillo,DF,84;Míchel,MF,88;Martín Vázquez,MF,85;Butragueño,FW,89;Hugo Sánchez,FW,91'},
+{n:'Real Madrid 2000-01',c:'#3b4cc0',p:'Casillas,GK,86;Hierro,DF,87;Roberto Carlos,DF,91;Helguera,DF,82;Makélélé,MF,88;Figo,MF,93;Zidane,MF,96;Raúl,FW,92;Morientes,FW,84'},
+{n:'Real Madrid 2011-12',c:'#1e3a8a',p:'Casillas,GK,90;Ramos,DF,88;Pepe,DF,86;Marcelo,DF,87;Alonso,MF,90;Khedira,MF,86;Özil,MF,89;Ronaldo,FW,97;Benzema,FW,89'},
+{n:'Real Madrid 2016-17',c:'#5565c9',p:'Navas,GK,86;Carvajal,DF,85;Ramos,DF,90;Varane,DF,87;Casemiro,MF,86;Kroos,MF,89;Modrić,MF,91;Ronaldo,FW,96;Benzema,FW,89'},
+{n:'Real Madrid 2021-22',c:'#32408f',p:'Courtois,GK,92;Carvajal,DF,85;Militão,DF,86;Alaba,DF,85;Mendy,DF,84;Casemiro,MF,87;Kroos,MF,89;Modrić,MF,91;Benzema,FW,95;Vinícius,FW,90'}]},
+{label:'Play as Barcelona',vs:{name:'Real Madrid legends',rating:92},clubs:[
+{n:'Barcelona 1973-74',c:'#8c0a3a',p:'Sadurní,GK,80;Costas,DF,80;Migueli,DF,83;Torres,DF,82;Asensi,MF,84;Neeskens,MF,89;Cruyff,FW,97;Sotil,FW,85'},
+{n:'Barcelona 1991-92',c:'#a50044',p:'Zubizarreta,GK,86;Ferrer,DF,85;Koeman,DF,90;Nadal,DF,83;Guardiola,MF,87;Bakero,MF,84;Laudrup,FW,91;Stoichkov,FW,91'},
+{n:'Barcelona 2008-09',c:'#b0124f',p:'Valdés,GK,83;Alves,DF,86;Puyol,DF,87;Piqué,DF,86;Xavi,MF,92;Iniesta,MF,91;Messi,FW,95;Eto\'o,FW,90;Henry,FW,88'},
+{n:'Barcelona 2010-11',c:'#174a8b',p:'Valdés,GK,84;Alves,DF,87;Piqué,DF,88;Puyol,DF,87;Busquets,MF,88;Xavi,MF,93;Iniesta,MF,92;Messi,FW,98;Villa,FW,88'},
+{n:'Barcelona 2014-15',c:'#a50044',p:'Ter Stegen,GK,88;Piqué,DF,88;Mascherano,DF,86;Alba,DF,86;Busquets,MF,88;Rakitić,MF,88;Iniesta,MF,91;Messi,FW,98;Suárez,FW,92;Neymar,FW,92'},
+{n:'Barcelona 2018-19',c:'#1f4e9c',p:'Ter Stegen,GK,90;Piqué,DF,87;Lenglet,DF,82;Alba,DF,86;Busquets,MF,87;Rakitić,MF,86;De Jong,MF,85;Messi,FW,98;Suárez,FW,91;Dembélé,FW,86'}]}]};
+</script>
+<script src="js/header.js" defer></script><script src="js/footer.js" defer></script><script src="js/draft.js" defer></script>
+</body>
+</html>
