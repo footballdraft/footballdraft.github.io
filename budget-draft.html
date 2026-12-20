@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>€300M Budget Draft – Free Transfer Budget Game</title>
+<meta name="description" content="Draft a football XI with a €300M transfer budget. Every player has a price, so build the best team you can afford and simulate a 38-match season. Free to play.">
+<link rel="canonical" href="https://footballdraft.github.io/budget-draft">
+<meta name="theme-color" content="#FAF9F6">
+<meta property="og:type" content="website"><meta property="og:site_name" content="FootballDraft">
+<meta property="og:title" content="€300M Budget Draft – Free Football Draft Game">
+<meta property="og:description" content="Every player has a price. Build the best XI you can afford with €300M.">
+<meta property="og:url" content="https://footballdraft.github.io/budget-draft">
+<meta property="og:image" content="https://footballdraft.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="€300M Budget Draft"><meta name="twitter:description" content="Build the best XI you can afford with €300M.">
+<meta name="twitter:image" content="https://footballdraft.github.io/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
+<link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/game.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","@id":"https://footballdraft.github.io/budget-draft","url":"https://footballdraft.github.io/budget-draft","name":"€300M Budget Draft","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","isPartOf":{"@id":"https://footballdraft.github.io/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Draft a football XI within a €300M transfer budget and simulate a 38-match season."},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FootballDraft","item":"https://footballdraft.github.io/"},{"@type":"ListItem","position":2,"name":"€300M Budget Draft","item":"https://footballdraft.github.io/budget-draft"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How does the €300M budget work?","acceptedAnswer":{"@type":"Answer","text":"Every player has a price based on their rating. Your 11 signings must cost €300M or less in total, and the game stops you picking anyone who would leave too little to fill the rest of your XI."}},
+{"@type":"Question","name":"How is my team rating calculated?","acceptedAnswer":{"@type":"Answer","text":"Your rating is the average of the 11 players you draft. The higher it is compared with the opposition, the less likely you are to lose."}},
+{"@type":"Question","name":"Can I choose any player I want?","acceptedAnswer":{"@type":"Answer","text":"No. Each spin gives you one club squad and you pick one player from it who fits an open position."}},
+{"@type":"Question","name":"Is the Budget draft free to play?","acceptedAnswer":{"@type":"Answer","text":"Yes, it is free, runs in your browser and needs no sign-up."}}]}]}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8l3 2-1 4h-4l-1-4zM12 3v5M21 10l-6 0M18 19l-4-5M6 19l4-5M3 10l6 0"/></symbol>
+<symbol id="i-spin" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 20h8"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+
+<!-- 1. Intro + game -->
+<section class="wrap gp-head">
+  <p class="crumbs"><a href="./">FootballDraft</a> / €300M Budget Draft</p>
+  <h1>€300M Budget Draft</h1>
+  <p>Spin a famous squad and sign one player per spin, but every player has a price. Build the strongest XI you can for €300M, then simulate a 38-match season.</p>
+</section>
+<section class="wrap" id="play" style="padding-top:0">
+  <div class="gamebox card">
+    <svg id="pitch" viewBox="0 0 300 360" role="img" aria-label="Your drafted 4-3-3 lineup"></svg>
+    <div class="ctl">
+      <div class="bar b3"><div><b id="rate">0</b><span>Team rating</span></div><div><b id="cnt">0/11</b><span>Players picked</span></div><div><b id="left">€300M</b><span>Budget left</span></div></div>
+      <svg class="bmeter" viewBox="0 0 300 12" role="img" aria-label="Share of budget spent"><rect width="300" height="12" rx="6" fill="#e6e3dc"/><rect id="mf" width="0" height="12" rx="6" fill="#F59E0B"/></svg>
+      <div class="clubrow"><div id="crest" class="crestbox"></div><div><b id="club">Spin to reveal a club</b><span id="status">Pick one player each spin.</span></div></div>
+      <div id="roster" class="roster" aria-live="polite"></div>
+      <button id="spin" class="btn btn-gold" type="button">Spin a Club</button>
+      <div id="result" hidden></div>
+    </div>
+  </div>
+</section>
+<div class="wrap"><div class="ad" aria-label="Advertisement"><!-- AdSense unit 1 --></div></div>
+
+<!-- 2. How to play -->
+<section class="wrap" id="how">
+  <h2>How to play the €300M Budget draft</h2>
+  <div class="cols c4">
+    <div class="tip rv"><svg class="ic"><use href="#i-spin"/></svg><h3>Spin a club</h3><p>Each spin shows a famous squad, with a price on every player.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-check"/></svg><h3>Pick a player</h3><p>Choose a player who fits an open slot and your budget.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-ball"/></svg><h3>Spend wisely</h3><p>Keep enough money to fill every remaining slot.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-trophy"/></svg><h3>Simulate</h3><p>Play 38 matches and see how many points you collect.</p></div>
+  </div>
+</section>
+
+<!-- 3. Image + text -->
+<section class="feature wrap" id="why" aria-labelledby="why-h">
+  <figure class="fig rv">
+    <svg viewBox="0 0 300 200" role="img" aria-labelledby="wt"><title id="wt">Price tags for three players and a transfer budget meter</title><g class="tile" style="--i:0"><rect x="18" y="40" width="84" height="40" rx="20" fill="#fff" stroke="#d8d4c8"/><text x="60" y="66" text-anchor="middle" font-size="16" font-weight="700" fill="#4F46E5">€45M</text></g><g class="tile" style="--i:1"><rect x="110" y="40" width="84" height="40" rx="20" fill="#fff" stroke="#d8d4c8"/><text x="152" y="66" text-anchor="middle" font-size="16" font-weight="700" fill="#4F46E5">€28M</text></g><g class="tile" style="--i:2"><rect x="202" y="40" width="84" height="40" rx="20" fill="#fff" stroke="#d8d4c8"/><text x="244" y="66" text-anchor="middle" font-size="16" font-weight="700" fill="#4F46E5">€12M</text></g><rect x="18" y="116" width="264" height="26" rx="13" fill="#fff" stroke="#d8d4c8"/><rect class="meter" x="18" y="116" width="198" height="26" rx="13" fill="#F59E0B"/><text x="150" y="176" text-anchor="middle" font-size="16" font-weight="800" fill="#1c1b29">€213M spent of €300M</text></svg>
+  </figure>
+  <div class="ftxt rv"><h2 id="why-h">Every million counts</h2>
+    <p>In the €300M Budget Draft every player has a price, and prices climb steeply with rating. Sign a superstar and you may have to fill other spots with bargains.</p>
+    <p>The best XI is rarely the one with eleven stars. Aim for a high average rating while keeping enough money to finish your lineup.</p>
+    <a class="btn btn-primary" href="#play">Start drafting</a></div>
+</section>
+
+<!-- 4. Tips -->
+<section class="wrap" id="tips">
+  <h2>Draft tips for the budget challenge</h2>
+  <div class="cols c3">
+    <div class="tip rv"><svg class="ic"><use href="#i-shield"/></svg><h3>Mix stars and bargains</h3><p>One superstar costs as much as several solid starters, so balance your spending.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-chart"/></svg><h3>Chase the average</h3><p>Every pick counts equally, so avoid leaving one weak spot.</p></div>
+    <div class="tip rv"><svg class="ic"><use href="#i-spin"/></svg><h3>Watch the price curve</h3><p>Prices rise fast above 90, so a 90-rated player costs far more than an 85.</p></div>
+  </div>
+</section>
+
+<!-- 5. Rating guide -->
+<section class="wrap" id="ratings">
+  <h2>Team rating guide</h2>
+  <div class="tbl rv"><table><thead><tr><th>Team rating</th><th>What to expect in this simulator</th></tr></thead><tbody>
+    <tr><td>89 and above</td><td>Title contender and a brilliant use of budget</td></tr><tr><td>86 to 88</td><td>A top-four side</td></tr><tr><td>83 to 85</td><td>Comfortable mid-table</td></tr><tr><td>Below 83</td><td>A relegation battle</td></tr></tbody></table></div>
+  <div class="ad" style="margin-top:2rem" aria-label="Advertisement"><!-- AdSense unit 2 --></div>
+</section>
+
+<!-- 6. More drafts -->
+<section class="wrap" id="more">
+  <h2>More football draft games</h2>
+  <div class="cols c3">
+    <a class="tip rv" href="./fut-card-draft"><svg class="ic"><use href="#i-chart"/></svg><h3>FUT-Style Card Draft</h3><p>Chase the highest team rating.</p></a>
+    <a class="tip rv" href="./daily-draft"><svg class="ic"><use href="#i-check"/></svg><h3>Daily Football Draft</h3><p>One new challenge every day.</p></a>
+    <a class="tip rv" href="./all-time-legends"><svg class="ic"><use href="#i-trophy"/></svg><h3>All-Time Legends XI Draft</h3><p>Pick from the greatest players in history.</p></a>
+  </div>
+</section>
+
+<!-- 7. FAQ (matches schema) -->
+<section class="wrap faq" id="faq">
+  <h2>Budget draft FAQ</h2>
+  <details><summary>How does the €300M budget work?</summary><p>Every player has a price based on their rating. Your 11 signings must cost €300M or less in total, and the game stops you picking anyone who would leave too little to fill the rest of your XI.</p></details>
+  <details><summary>How is my team rating calculated?</summary><p>Your rating is the average of the 11 players you draft. The higher it is compared with the opposition, the less likely you are to lose.</p></details>
+  <details><summary>Can I choose any player I want?</summary><p>No. Each spin gives you one club squad and you pick one player from it who fits an open position.</p></details>
+  <details><summary>Is the Budget draft free to play?</summary><p>Yes, it is free, runs in your browser and needs no sign-up.</p></details>
+</section>
+</main>
+<div id="site-footer"></div>
+<script>
+window.DRAFT={title:'€300M Budget Draft',slug:'budget-draft',label:'38-0',matches:38,budget:300,opp:[70,88],clubs:[
+{n:'Real Madrid 2011-12',c:'#1e3a8a',p:'Casillas,GK,90;Ramos,DF,88;Pepe,DF,86;Marcelo,DF,87;Alonso,MF,90;Khedira,MF,86;Özil,MF,89;Ronaldo,FW,97;Benzema,FW,89'},
+{n:'Barcelona 2010-11',c:'#174a8b',p:'Valdés,GK,84;Alves,DF,87;Piqué,DF,88;Puyol,DF,87;Busquets,MF,88;Xavi,MF,93;Iniesta,MF,92;Messi,FW,98;Villa,FW,88'},
+{n:'Man United 2007-08',c:'#DA291C',p:'Van der Sar,GK,87;Ferdinand,DF,90;Vidić,DF,89;Evra,DF,86;Scholes,MF,88;Carrick,MF,85;Ronaldo,FW,95;Rooney,FW,90'},
+{n:'Bayern 2012-13',c:'#DC052D',p:'Neuer,GK,90;Lahm,DF,89;Dante,DF,85;Alaba,DF,85;Boateng,DF,86;Schweinsteiger,MF,88;Martínez,MF,85;Müller,FW,87;Ribéry,FW,92;Robben,FW,91;Mandžukić,FW,86'},
+{n:'Liverpool 2019-20',c:'#C8102E',p:'Alisson,GK,90;Van Dijk,DF,92;Alexander-Arnold,DF,88;Robertson,DF,87;Henderson,MF,84;Fabinho,MF,87;Salah,FW,91;Mané,FW,90'},
+{n:'Man City 2017-18',c:'#6CABDD',p:'Ederson,GK,86;Walker,DF,85;Otamendi,DF,84;Kompany,DF,86;De Bruyne,MF,92;Silva,MF,89;Agüero,FW,91;Sterling,FW,87'},
+{n:'Juventus 2013-14',c:'#222222',p:'Buffon,GK,91;Barzagli,DF,86;Bonucci,DF,87;Chiellini,DF,88;Pirlo,MF,90;Pogba,MF,88;Vidal,MF,89;Tevez,FW,91;Llorente,FW,84'},
+{n:'AC Milan 2003-04',c:'#e11d2e',p:'Dida,GK,87;Cafu,DF,87;Nesta,DF,91;Stam,DF,86;Maldini,DF,91;Pirlo,MF,90;Gattuso,MF,85;Kaká,MF,90;Shevchenko,FW,94;Inzaghi,FW,85'},
+{n:'Chelsea 2004-05',c:'#034694',p:'Čech,GK,90;Terry,DF,90;Carvalho,DF,86;Gallas,DF,84;Lampard,MF,92;Makélélé,MF,88;Drogba,FW,89;Duff,FW,84'},
+{n:'Leicester 2015-16',c:'#003090',p:'Schmeichel,GK,82;Morgan,DF,80;Huth,DF,80;Fuchs,DF,78;Kanté,MF,87;Mahrez,MF,88;Okazaki,FW,78;Vardy,FW,86'}]};
+</script>
+<script src="js/header.js" defer></script><script src="js/footer.js" defer></script><script src="js/draft.js" defer></script>
+</body>
+</html>
